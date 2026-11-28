@@ -1,8 +1,15 @@
 import { beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { BadGatewayException, NotFoundException } from '@nestjs/common';
+import {
+  BadGatewayException,
+  BadRequestException,
+  ForbiddenException,
+  HttpStatus,
+  NotFoundException,
+} from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { Test, TestingModule } from '@nestjs/testing';
 import { PrismaService } from '../../prisma/prisma.service';
+import { StorageService } from '../storage/storage.service';
 import { ChatService } from './chat.service';
 
 describe('ChatService', () => {
@@ -18,14 +25,22 @@ describe('ChatService', () => {
     },
     chatMessage: {
       create: jest.fn(),
+      update: jest.fn(),
+      count: jest.fn(),
     },
     diagnosis: {
       findUnique: jest.fn(),
+      findFirst: jest.fn(),
     },
   };
 
   const mockConfigService = {
     get: jest.fn().mockReturnValue('http://localhost:8000'),
+  };
+
+  const mockStorageService = {
+    getPrivateObject: jest.fn(),
+    getPrivateDownloadUrl: jest.fn(),
   };
 
   beforeEach(async () => {
@@ -39,6 +54,10 @@ describe('ChatService', () => {
         {
           provide: ConfigService,
           useValue: mockConfigService,
+        },
+        {
+          provide: StorageService,
+          useValue: mockStorageService,
         },
       ],
     }).compile();
@@ -150,8 +169,11 @@ describe('ChatService', () => {
         content: 'They have brown spots with rings.',
       });
 
-      expect(result.userMessage).toEqual(userMessage);
-      expect(result.assistantMessage).toEqual(assistantMessage);
+      expect(result.userMessage).toEqual({ ...userMessage, attachments: null });
+      expect(result.assistantMessage).toEqual({
+        ...assistantMessage,
+        attachments: null,
+      });
       expect(result.sources).toEqual(['tomato_early_blight.md']);
       expect(mockPrismaService.chatThread.update).toHaveBeenCalledWith({
         where: { id: 'thread-1' },
@@ -185,6 +207,60 @@ describe('ChatService', () => {
       ).rejects.toThrow(BadGatewayException);
 
       fetchSpy.mockRestore();
+    });
+  });
+
+  describe('sendMessage with attachments', () => {
+    const ownerId = '11111111-2222-4333-8444-555555555555';
+    const otherId = '99999999-2222-4333-8444-555555555555';
+    const fileKey = (userId: string) =>
+      `uploads/chat/${userId}/aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee-leaf.jpg`;
+
+    beforeEach(() => {
+      mockPrismaService.chatThread.findFirst.mockResolvedValue({
+        id: 'thread-1',
+        userId: ownerId,
+        messages: [],
+      });
+    });
+
+    it('rejects an empty message without files', async () => {
+      await expect(
+        service.sendMessage('thread-1', ownerId, { content: '   ' }),
+      ).rejects.toThrow(BadRequestException);
+    });
+
+    it("rejects another user's attachment key before touching storage", async () => {
+      await expect(
+        service.sendMessage('thread-1', ownerId, {
+          attachments: [{ key: fileKey(otherId), name: 'leaf.jpg' }],
+        }),
+      ).rejects.toThrow(ForbiddenException);
+      expect(mockStorageService.getPrivateObject).not.toHaveBeenCalled();
+    });
+
+    it('enforces the daily attachment quota', async () => {
+      mockPrismaService.chatMessage.count.mockResolvedValue(20);
+      await expect(
+        service.sendMessage('thread-1', ownerId, {
+          attachments: [{ key: fileKey(ownerId), name: 'leaf.jpg' }],
+        }),
+      ).rejects.toMatchObject({ status: HttpStatus.TOO_MANY_REQUESTS });
+      expect(mockStorageService.getPrivateObject).not.toHaveBeenCalled();
+    });
+
+    it('rejects a stored object whose signed type is not allowed', async () => {
+      mockPrismaService.chatMessage.count.mockResolvedValue(0);
+      mockStorageService.getPrivateObject.mockResolvedValue({
+        data: new Uint8Array([1, 2, 3]),
+        contentType: 'application/x-msdownload',
+        size: 3,
+      });
+      await expect(
+        service.sendMessage('thread-1', ownerId, {
+          attachments: [{ key: fileKey(ownerId), name: 'leaf.jpg' }],
+        }),
+      ).rejects.toThrow(BadRequestException);
     });
   });
 });

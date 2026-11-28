@@ -82,15 +82,24 @@ export function LanguageProvider({
   useEffect(() => {
     document.documentElement.lang = initialLang;
     syncDocumentTitle(initialLang);
+    let stored: string | null = null;
     try {
-      const stored = localStorage.getItem(LANGUAGE_STORAGE_KEY);
-      if (isLanguage(stored) && stored !== initialLang) {
-        setLangState(stored);
-        persistLanguage(stored);
-      }
+      stored = localStorage.getItem(LANGUAGE_STORAGE_KEY);
     } catch {
       // ignore
     }
+    if (!isLanguage(stored) || stored === initialLang) return;
+    const recovered = stored;
+    let cancelled = false;
+    // Applied after hydration so the first client render matches the server HTML
+    void Promise.resolve().then(() => {
+      if (cancelled) return;
+      setLangState(recovered);
+      persistLanguage(recovered);
+    });
+    return () => {
+      cancelled = true;
+    };
   }, [initialLang]);
 
   const setLang = useCallback((next: Language) => {

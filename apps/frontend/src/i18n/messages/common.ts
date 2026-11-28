@@ -61,4 +61,11 @@ export const common = defineMessages({
   'common.unknown': ['Unknown', 'Неизвестно'],
   'common.anonymous': ['Anonymous', 'Анонимен'],
   'common.errorGeneric': ['Something went wrong. Please try again.', 'Нещо се обърка. Опитайте отново.'],
+  'common.errorTitle': ['This page ran into a problem', 'Възникна проблем при зареждането на страницата'],
+  'common.notFoundTitle': ['Page not found', 'Страницата не е намерена'],
+  'common.notFoundText': [
+    'The page you are looking for does not exist or was moved.',
+    'Страницата, която търсите, не съществува или е преместена.',
+  ],
+  'common.home': ['Back to home', 'Към началната страница'],
 });

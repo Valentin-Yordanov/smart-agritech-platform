@@ -5,7 +5,7 @@ from fastapi import APIRouter, Depends, File, HTTPException, Query, UploadFile, 
 
 from app.api.deps import get_classifier, validate_image_upload
 from app.schemas.classification import ClassificationResult
-from app.services.onnx_classifier import MobileNetV4Classifier
+from app.services.onnx_classifier import DiseaseClassifier
 import cv2
 import numpy as np
 
@@ -15,7 +15,7 @@ router = APIRouter()
 @router.post(
     "/classify",
     response_model=ClassificationResult,
-    summary="Classify plant disease and health with MobileNetV4",
+    summary="Classify plant disease and health (EfficientNet-B0 ONNX)",
     status_code=status.HTTP_200_OK,
 )
 async def classify_disease(
@@ -26,9 +26,9 @@ async def classify_disease(
         le=50,
         description="Top-K candidates to return (default: 5)",
     ),
-    classifier: MobileNetV4Classifier = Depends(get_classifier),
+    classifier: DiseaseClassifier = Depends(get_classifier),
 ) -> ClassificationResult:
-    """Executes MobileNetV4 inference with ImageNet normalization and enriched pathology metadata."""
+    """Executes classifier inference with ImageNet normalization and enriched pathology metadata."""
     image_bytes = await validate_image_upload(file)
 
     np_arr = np.frombuffer(image_bytes, np.uint8)

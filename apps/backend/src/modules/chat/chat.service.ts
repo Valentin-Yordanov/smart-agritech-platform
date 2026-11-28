@@ -366,7 +366,7 @@ export class ChatService {
         } catch (err: unknown) {
           if (err instanceof BadRequestException) throw err;
           this.logger.warn(
-            `Attachment fetch failed for ${ref.key}: ${err instanceof Error ? err.message : err}`,
+            `Attachment fetch failed for ${ref.key}: ${err instanceof Error ? err.message : String(err)}`,
           );
           throw new BadRequestException(
             `"${ref.name}" could not be found. Please attach it again.`,

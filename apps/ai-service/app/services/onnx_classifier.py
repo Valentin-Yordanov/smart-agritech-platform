@@ -1,4 +1,4 @@
-"""MobileNetV4 ONNX Plant Disease Classifier Service.
+"""ONNX Plant Disease Classifier Service (v2: EfficientNet-B0; the model file keeps its v1 name).
 
 Provides optimized CPU inference, ImageNet normalization, numerically stable softmax,
 and Top-K extraction with comprehensive agronomic metadata enrichment.
@@ -18,8 +18,8 @@ from app.core.logger import logger
 from app.schemas.classification import ClassificationResult, TopKPrediction
 
 
-class MobileNetV4Classifier:
-    """Production-grade ONNX Runtime wrapper for MobileNetV4 plant disease classification."""
+class DiseaseClassifier:
+    """ONNX Runtime wrapper for plant disease classification."""
 
     def __init__(
         self,
@@ -45,7 +45,7 @@ class MobileNetV4Classifier:
         self.std = np.array(self.settings.IMAGE_NET_STD, dtype=np.float32).reshape(1, 1, 3)
 
         logger.info(
-            f"Initialized MobileNetV4Classifier: model={self.model_path.name}, "
+            f"Initialized DiseaseClassifier: model={self.model_path.name}, "
             f"input='{self.input_name}', output='{self.output_name}', "
             f"classes={len(self.classes_metadata)}"
         )
@@ -96,7 +96,7 @@ class MobileNetV4Classifier:
         """Priming inference pass to initialize memory pools and thread schedulers."""
         dummy_input = np.zeros((1, 3, self.input_size, self.input_size), dtype=np.float32)
         _ = self.session.run([self.output_name], {self.input_name: dummy_input})
-        logger.info("MobileNetV4Classifier warm-up completed.")
+        logger.info("DiseaseClassifier warm-up completed.")
 
     def preprocess(self, image_bgr: np.ndarray) -> np.ndarray:
         """Resizes, converts to RGB, applies ImageNet normalization, and formats CHW."""

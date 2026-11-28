@@ -3,7 +3,7 @@
 from fastapi import HTTPException, Request, UploadFile, status
 
 from app.core.config import get_settings
-from app.services.onnx_classifier import MobileNetV4Classifier
+from app.services.onnx_classifier import DiseaseClassifier
 from app.services.onnx_detector import YOLO11Detector
 from app.services.pipeline import DiagnosisPipeline
 
@@ -19,13 +19,13 @@ def get_detector(request: Request) -> YOLO11Detector:
     return detector
 
 
-def get_classifier(request: Request) -> MobileNetV4Classifier:
-    """Dependency for MobileNetV4 classifier session."""
+def get_classifier(request: Request) -> DiseaseClassifier:
+    """Dependency for the disease classifier session (v2: EfficientNet-B0)."""
     classifier = getattr(request.app.state, "classifier", None)
     if classifier is None:
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail="MobileNetV4 classifier is not initialized or ready.",
+            detail="Disease classifier is not initialized or ready.",
         )
     return classifier
 

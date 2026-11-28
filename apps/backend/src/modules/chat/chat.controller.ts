@@ -118,7 +118,7 @@ export class ChatController {
     summary: 'Send inquiry to agronomic AI advisor (RAG)',
     description:
       'Appends inquiry to thread, enriches with vision diagnosis context if provided, ' +
-      'queries ChromaDB for top-3 relevant guides, and returns Groq Llama-3.1-8b expert advisory.',
+      'queries ChromaDB for top-3 relevant guides, and returns a Groq advisory (openai/gpt-oss-120b; qwen/qwen3.8-27b when images are attached).',
   })
   @ApiParam({ name: 'id', description: 'UUID of the chat thread' })
   @ApiResponse({

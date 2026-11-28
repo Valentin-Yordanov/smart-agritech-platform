@@ -7,14 +7,14 @@ import pytest
 
 from app.core.config import get_settings
 from app.schemas.detection import BoundingBox, DetectionItem, DetectionResult
-from app.services.onnx_classifier import MobileNetV4Classifier
+from app.services.onnx_classifier import DiseaseClassifier
 from app.services.onnx_detector import YOLO11Detector
 from app.services.pipeline import DiagnosisPipeline
 
 
 @pytest.fixture(scope="module")
-def classifier() -> MobileNetV4Classifier:
-    return MobileNetV4Classifier()
+def classifier() -> DiseaseClassifier:
+    return DiseaseClassifier()
 
 
 @pytest.fixture(scope="module")
@@ -56,7 +56,7 @@ def classifier_with(tmp_path, entries, winner_id):
     """Real classifier wrapper with a custom classes.json and a session that picks `winner_id`."""
     path = tmp_path / "classes.json"
     path.write_text(json.dumps({"detection_classes": {"0": "leaf"}, "classification_classes": entries}))
-    clf = MobileNetV4Classifier(classes_path=path)
+    clf = DiseaseClassifier(classes_path=path)
     logits = np.full(len(entries), -5.0)
     logits[winner_id] = 8.0
     clf.session = FakeSession(logits)
@@ -80,7 +80,7 @@ def test_detector_classes_match_model_output(detector: YOLO11Detector):
     assert detector.class_names == {int(k): v for k, v in names.items()}
 
 
-def test_unknown_class_for_non_plant_image(classifier: MobileNetV4Classifier):
+def test_unknown_class_for_non_plant_image(classifier: DiseaseClassifier):
     names = {m["class_name"].lower() for m in classifier.classes_metadata.values()}
     unknown = set(get_settings().UNKNOWN_CLASS_NAMES) & names
     if not unknown:
@@ -120,8 +120,8 @@ def test_part_is_derived_from_v2_class_name_when_missing(tmp_path):
     clf = classifier_with(tmp_path, entries, winner_id=1)
     top = clf.classify(np.zeros((64, 64, 3), dtype=np.uint8)).top_prediction
     assert top.plant_part == "fruit"
-    assert MobileNetV4Classifier._part_from_name("Tomato___Early_blight") == "leaf"
-    assert MobileNetV4Classifier._part_from_name("rice_panicle___bacterial_panicle_blight") == "panicle"
+    assert DiseaseClassifier._part_from_name("Tomato___Early_blight") == "leaf"
+    assert DiseaseClassifier._part_from_name("rice_panicle___bacterial_panicle_blight") == "panicle"
 
 
 def test_pest_box_sets_pest_status_and_is_not_a_disease_candidate(tmp_path):

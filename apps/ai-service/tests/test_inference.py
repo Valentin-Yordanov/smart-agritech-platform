@@ -1,14 +1,12 @@
 """Pytest suite for AI Vision microservice inference and health endpoints."""
 
 import io
-from pathlib import Path
 
 import cv2
 from fastapi.testclient import TestClient
 import numpy as np
 import pytest
 
-from app.core.config import get_settings
 from app.main import app
 
 
@@ -79,7 +77,7 @@ def test_detect_endpoint(client: TestClient, synthetic_leaf_image_bytes: bytes):
 
 
 def test_classify_endpoint(client: TestClient, synthetic_leaf_image_bytes: bytes):
-    """Test MobileNetV4 plant disease classification endpoint."""
+    """Test the plant disease classification endpoint."""
     files = {"file": ("test_crop.jpg", synthetic_leaf_image_bytes, "image/jpeg")}
     response = client.post("/api/v1/classify?top_k=3", files=files)
 

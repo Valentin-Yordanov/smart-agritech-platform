@@ -12,7 +12,7 @@ from app.api.v1.endpoints import health
 from app.api.v1.router import api_router
 from app.core.config import Settings, get_settings
 from app.core.logger import logger
-from app.services.onnx_classifier import MobileNetV4Classifier
+from app.services.onnx_classifier import DiseaseClassifier
 from app.services.onnx_detector import YOLO11Detector
 from app.services.pipeline import DiagnosisPipeline
 
@@ -26,7 +26,7 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
     try:
         # Initialize inference sessions
         detector = YOLO11Detector(settings=settings)
-        classifier = MobileNetV4Classifier(settings=settings)
+        classifier = DiseaseClassifier(settings=settings)
         pipeline = DiagnosisPipeline(detector=detector, classifier=classifier, settings=settings)
 
         # Attach to application state for dependency injection

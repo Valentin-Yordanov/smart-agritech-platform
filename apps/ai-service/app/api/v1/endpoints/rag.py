@@ -49,7 +49,7 @@ class RAGChatResponse(BaseModel):
     summary="Agronomic Advisory & Treatment Recommendation",
     description=(
         "Retrieves nearest semantic context chunks from persistent ChromaDB and prompts "
-        "Groq Llama-3.1-8b to provide clinical-grade diagnosis and treatment recommendations."
+        "Groq (GROQ_MODEL, default openai/gpt-oss-120b) to provide diagnosis and treatment recommendations."
     ),
 )
 async def chat_agronomic_advisory(request: RAGChatRequest) -> RAGChatResponse:

@@ -1,11 +1,10 @@
 """Diagnosis Pipeline Orchestration Service.
 
 Combines YOLOv11 leaf/pest localization, context-padded ROI cropping,
-and MobileNetV4 pathology classification into a unified pipeline with
+and EfficientNet-B0 pathology classification into a unified pipeline with
 sub-100ms CPU latency tracking and agronomic diagnostic reasoning.
 """
 
-from pathlib import Path
 import time
 from typing import List, Optional, Tuple
 
@@ -14,10 +13,9 @@ import numpy as np
 
 from app.core.config import Settings, get_settings
 from app.core.logger import logger
-from app.schemas.classification import ClassificationResult
 from app.schemas.detection import BoundingBox
 from app.schemas.diagnosis import DiagnosedRegion, DiagnosisResponse, LatencyBenchmark
-from app.services.onnx_classifier import MobileNetV4Classifier
+from app.services.onnx_classifier import DiseaseClassifier
 from app.services.onnx_detector import YOLO11Detector
 
 
@@ -27,12 +25,12 @@ class DiagnosisPipeline:
     def __init__(
         self,
         detector: Optional[YOLO11Detector] = None,
-        classifier: Optional[MobileNetV4Classifier] = None,
+        classifier: Optional[DiseaseClassifier] = None,
         settings: Optional[Settings] = None,
     ) -> None:
         self.settings = settings or get_settings()
         self.detector = detector or YOLO11Detector(settings=self.settings)
-        self.classifier = classifier or MobileNetV4Classifier(settings=self.settings)
+        self.classifier = classifier or DiseaseClassifier(settings=self.settings)
 
     def warmup(self) -> None:
         """Primes both ONNX models to prevent cold-start latency."""

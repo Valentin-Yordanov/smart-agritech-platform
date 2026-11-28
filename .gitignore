@@ -145,3 +145,12 @@ desktop.ini
 *.swp
 *.swo
 *~
+
+# ------------------------------------------------------------------------------
+# AI coding-assistant files (local tooling, not part of the project)
+# ------------------------------------------------------------------------------
+.claude/
+.agents/
+.windsurf/
+skills-lock.json
+AGENTS.md

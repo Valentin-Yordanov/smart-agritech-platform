@@ -28,7 +28,7 @@ class LatencyBenchmark(BaseModel):
     decode_and_preprocess_ms: float = Field(..., description="Image decode and letterboxing time in ms")
     detection_ms: float = Field(..., description="YOLO ONNX inference and NMS time in ms")
     crop_ms: float = Field(..., description="Context-padded ROI cropping time in ms")
-    classification_ms: float = Field(..., description="MobileNetV4 ONNX inference on crops in ms")
+    classification_ms: float = Field(..., description="Classifier ONNX inference on crops in ms")
     total_pipeline_ms: float = Field(..., description="Total wall-clock duration in ms")
     sub_100ms_target_met: bool = Field(
         ...,

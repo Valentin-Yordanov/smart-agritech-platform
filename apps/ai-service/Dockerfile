@@ -38,6 +38,13 @@ RUN pip install --no-cache-dir --upgrade pip && \
 # Copy application code, models, and metadata
 COPY app /workspace/app
 
+# Build the ChromaDB knowledge base into the image (data/chroma_db is not in Git).
+# HF_HOME keeps the embedding model inside /workspace so the non-root user can read it at runtime.
+ENV HF_HOME=/workspace/.cache/huggingface
+COPY data/agronomy /workspace/data/agronomy
+COPY scripts/ingest_knowledge.py /workspace/scripts/ingest_knowledge.py
+RUN python scripts/ingest_knowledge.py
+
 # Set non-root permissions
 RUN chown -R appuser:appgroup /workspace
 USER appuser

@@ -72,7 +72,7 @@ class Settings(BaseSettings):
     DETECTOR_IOU_THRESHOLD: float = 0.45
     DETECTOR_MAX_BOXES: int = 50
 
-    # MobileNetV4 Classifier Settings
+    # Disease classifier settings (v2 is EfficientNet-B0; the file keeps its v1 name for compatibility)
     CLASSIFIER_INPUT_SIZE: int = 224
     CLASSIFIER_TOP_K: int = 5
     CLASSIFIER_CONF_THRESHOLD: float = 0.75

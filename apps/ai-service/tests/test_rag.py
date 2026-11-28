@@ -1,6 +1,5 @@
 """Unit and integration test for RAG engine and ChromaDB retrieval."""
 
-import pytest
 from app.services.rag_engine import RAGEngine
 from app.core.config import get_settings
 

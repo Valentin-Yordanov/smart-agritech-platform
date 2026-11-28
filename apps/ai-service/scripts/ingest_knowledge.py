@@ -9,7 +9,7 @@ import os
 from pathlib import Path
 import re
 import sys
-from typing import List, Dict, Any
+from typing import List
 
 # Add service root to sys.path to access app modules
 SERVICE_ROOT = Path(__file__).resolve().parent.parent

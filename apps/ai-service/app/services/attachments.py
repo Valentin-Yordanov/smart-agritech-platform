@@ -190,7 +190,7 @@ def prepare_image(data: bytes, settings: Settings, budget_b64: int) -> tuple[str
 
 
 def summarize_detection(pipeline: Any, bgr: np.ndarray, settings: Settings) -> Optional[Dict[str, Any]]:
-    """Runs the YOLO + MobileNet pipeline and keeps only what the LLM needs."""
+    """Runs the YOLO detector + disease classifier pipeline and keeps only what the LLM needs."""
     if pipeline is None:
         return None
     try:
