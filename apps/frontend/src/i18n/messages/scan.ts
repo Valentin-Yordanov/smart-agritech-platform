@@ -9,10 +9,10 @@ export const scan = defineMessages({
     'Dual-stage {detector} + {classifier} diagnostics across {crops} crops, with offline WASM fallback',
     'Двуетапна диагностика с {detector} + {classifier} за {crops} култури, с офлайн WASM резервен режим',
   ],
-  'scan.modeOffline': ['Offline Field Mode'],
-  'scan.modeAuto': ['(Auto)'],
-  'scan.modeActive': ['(Active)'],
-  'scan.modeCloud': ['Cloud Dual-Stage Mode'],
+  'scan.modeOffline': ['Offline Field Mode', 'Офлайн полеви режим'],
+  'scan.modeAuto': ['(Auto)', '(автоматично)'],
+  'scan.modeActive': ['(Active)', '(активен)'],
+  'scan.modeCloud': ['Cloud Dual-Stage Mode', 'Облачен двуетапен режим'],
 
   'scan.capture': ['Specimen Capture', 'Снимане на образец'],
   'scan.captureHint': [
@@ -46,24 +46,26 @@ export const scan = defineMessages({
   'scan.geoSuccess': ['GPS coordinates attached for outbreak mapping', 'GPS координатите са добавени за картата на огнищата'],
   'scan.geoFailed': ['Location unavailable: {message}', 'Местоположението не е достъпно: {message}'],
 
-  'scan.runEdge': ['Run Edge WASM Scan'],
+  'scan.runEdge': ['Run Edge WASM Scan', 'Стартирай офлайн анализ (WASM)'],
   'scan.runCloud': ['Run Cloud Diagnosis', 'Стартирай облачна диагностика'],
   'scan.resetTitle': ['Reset specimen', 'Изчисти образеца'],
 
   'scan.pipelineActive': ['Inference Pipeline Active', 'Анализът е в ход'],
   'scan.runningOffline': [
-    'Running {classifier} ONNX directly in browser WASM...'],
+    'Running {classifier} ONNX directly in browser WASM...',
+    'Моделът {classifier} (ONNX) работи директно в браузъра (WASM)...',
+  ],
   'scan.step.upload': ['1. Uploading to Edge Storage', '1. Качване в хранилището'],
-  'scan.step.localize': ['2. Localizing Specimen & Pests via {detector}'],
-  'scan.step.classify': ['3. Classifying Condition via {classifier}'],
+  'scan.step.localize': ['2. Localizing Specimen & Pests via {detector}', '2. Откриване на растението и вредителите с {detector}'],
+  'scan.step.classify': ['3. Classifying Condition via {classifier}', '3. Определяне на състоянието с {classifier}'],
 
-  'scan.viewport': ['Diagnostic Viewport & Telemetry'],
+  'scan.viewport': ['Diagnostic Viewport & Telemetry', 'Диагностичен изглед и показатели'],
   'scan.viewportHint': [
     'Bounding box localization and pathogen confidence scoring',
     'Очертаване на засечените обекти и оценка на сигурността за патогена',
   ],
-  'scan.badgeCloud': ['Cloud Dual-Stage ONNX'],
-  'scan.badgeOffline': ['Browser WASM Offline'],
+  'scan.badgeCloud': ['Cloud Dual-Stage ONNX', 'Облачен двуетапен ONNX'],
+  'scan.badgeOffline': ['Browser WASM Offline', 'Офлайн в браузъра (WASM)'],
   'scan.noSpecimen': ['No specimen loaded', 'Няма зареден образец'],
   'scan.noSpecimenHint': [
     'Upload a photo or pick a test specimen on the left',
@@ -109,8 +111,8 @@ export const scan = defineMessages({
   'scan.unknownSpecies': ['Unknown Species', 'Неизвестна култура'],
   'scan.unknownCondition': ['Unknown Condition', 'Неизвестно състояние'],
 
-  'conf.label': ['Model confidence'],
-  'conf.gate': ['gate {percent}%'],
+  'conf.label': ['Model confidence', 'Увереност на модела'],
+  'conf.gate': ['gate {percent}%', 'праг {percent}%'],
   'conf.below': ['Below certainty gate', 'Под прага на сигурност'],
   'conf.belowText': [
     "The model's best guess is under {percent}%, so no diagnosis is shown.",

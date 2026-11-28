@@ -1,9 +1,11 @@
 import { defineMessages } from '@/i18n/config';
 
 export const advisor = defineMessages({
-  'advisor.title': ['RAG Agronomic Advisor'],
+  'advisor.title': ['RAG Agronomic Advisor', 'RAG агрономически съветник'],
   'advisor.subtitle': [
-    'ChromaDB Knowledge Retrieval + GPT-OSS-120B Clinical Advisory'],
+    'ChromaDB Knowledge Retrieval + GPT-OSS-120B Clinical Advisory',
+    'Търсене в базата знания ChromaDB + съвети от GPT-OSS-120B',
+  ],
   'advisor.newConsultation': ['New Consultation', 'Нова консултация'],
   'advisor.noThreads': [
     'No past consultations yet. Start a new chat or select a quick prompt.',
@@ -29,7 +31,7 @@ export const advisor = defineMessages({
     'Linked vision scan context active for targeted IPM guidance',
     'Свързаното сканиране е активно за по-прицелени съвети за интегрирана защита',
   ],
-  'advisor.confidence': ['{percent}% Confidence'],
+  'advisor.confidence': ['{percent}% Confidence', 'Увереност {percent}%'],
   'advisor.clearContext': ['Clear diagnosis context', 'Премахни контекста на диагнозата'],
   'advisor.altCrop': ['Scanned crop specimen', 'Сканиран образец от култура'],
   'advisor.toggleSidebar': ['Toggle consultations', 'Покажи или скрий консултациите'],

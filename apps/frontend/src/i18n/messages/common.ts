@@ -22,11 +22,13 @@ export const common = defineMessages({
   'footer.advisor': ['Agronomy Advisor', 'Агрономически съветник'],
   'footer.outbreakMap': ['Outbreak Map', 'Карта на огнищата'],
   'footer.encyclopedia': ['Crop Encyclopedia', 'Енциклопедия на културите'],
-  'footer.architecture': ['Architecture & Models'],
+  'footer.architecture': ['Architecture & Models', 'Архитектура и модели'],
   'footer.modelLine': [
-    '{detector} detector + {classifier} classifier ({version})'],
+    '{detector} detector + {classifier} classifier ({version})',
+    'детектор {detector} + класификатор {classifier} ({version})',
+  ],
   'footer.cropsClasses': ['{crops} crops · {classes} classes', '{crops} култури · {classes} класа'],
-  'footer.offlineWasm': ['Offline WASM mode in the browser'],
+  'footer.offlineWasm': ['Offline WASM mode in the browser', 'Офлайн режим (WASM) в браузъра'],
   'footer.certaintyNote': [
     'Answers below {percent}% certainty ask for a new photo.',
     'При сигурност под {percent}% системата ще поиска нова снимка.',
@@ -45,11 +47,13 @@ export const common = defineMessages({
     'Резултатите от ИИ подпомагат, но не заместват огледа на място от агроном.',
   ],
 
-  'status.online': ['Cloud pipeline reachable'],
-  'status.offline': ['Offline: browser WASM mode'],
+  'status.online': ['Cloud pipeline reachable', 'Облачната обработка е достъпна'],
+  'status.offline': ['Offline: browser WASM mode', 'Офлайн: режим WASM в браузъра'],
   'status.model': [
-    '{detector} + {classifier} {version} · {classes} classes'],
-  'status.certaintyGate': ['Certainty gate {percent}%'],
+    '{detector} + {classifier} {version} · {classes} classes',
+    '{detector} + {classifier} {version} · {classes} класа',
+  ],
+  'status.certaintyGate': ['Certainty gate {percent}%', 'Праг на увереност {percent}%'],
   'status.dataCredits': ['Data credits', 'Източници на данни'],
 
   'common.loading': ['Loading…', 'Зареждане…'],

@@ -40,7 +40,7 @@ export const dashboard = defineMessages({
     'Откривайте болести, лезии и вредители, онлайн или офлайн.',
   ],
   'dash.mod.scan.cta': ['Open Studio', 'Отвори студиото'],
-  'dash.mod.advisor.title': ['RAG Advisor'],
+  'dash.mod.advisor.title': ['RAG Advisor', 'RAG съветник'],
   'dash.mod.advisor.text': [
     'IPM recommendations grounded in verified agronomy guides.',
     'Препоръки за интегрирано управление на вредителите, базирани на проверени агрономически ръководства.',

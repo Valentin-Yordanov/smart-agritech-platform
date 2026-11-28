@@ -15,11 +15,11 @@ export const landing = defineMessages({
 
   'landing.stat.crops': ['crops covered', 'обхванати култури'],
   'landing.stat.classes': ['disease & health classes', 'класа болести и здраве'],
-  'landing.stat.gate': ['certainty gate'],
+  'landing.stat.gate': ['certainty gate', 'праг на увереност'],
   'landing.stat.offline': ['in-browser WASM mode', 'WASM режим в браузъра'],
   'landing.stat.offlineValue': ['Offline', 'Офлайн'],
 
-  'landing.pipelineEyebrow': ['Live pipeline preview'],
+  'landing.pipelineEyebrow': ['Live pipeline preview', 'Обработката в действие'],
   'landing.pipelineTitle': ['How dual-stage AI works', 'Как работи двуетапният ИИ'],
   'landing.pipelineText': [
     'Step through what happens to a photo, using real numbers from the deployed models.',
@@ -32,17 +32,17 @@ export const landing = defineMessages({
     'Зарежда се директно от списъка с класове на внедрения модел. Филтрирайте по група култури или търсете болест.',
   ],
 
-  'landing.feature.inferenceTitle': ['Dual-stage ONNX inference'],
+  'landing.feature.inferenceTitle': ['Dual-stage ONNX inference', 'Двуетапен ONNX анализ'],
   'landing.feature.inferenceText': [
     '{detector} locates leaves, fruit, ears and pests, then {classifier} names the condition, with an in-browser fallback for fields without signal.',
     '{detector} открива листа, плодове, класове и вредители, а {classifier} определя състоянието. Има и резервен режим в браузъра за полета без сигнал.',
   ],
-  'landing.feature.ragTitle': ['Diagnosis-linked RAG advisor'],
+  'landing.feature.ragTitle': ['Diagnosis-linked RAG advisor', 'RAG съветник, свързан с диагнозата'],
   'landing.feature.ragText': [
     'Turn any scan into an agronomy consultation grounded in verified guides and FRAC/IRAC rotation rules.',
     'Превърнете всяко сканиране в агрономическа консултация, базирана на проверени ръководства и правилата за ротация по FRAC/IRAC.',
   ],
-  'landing.feature.mapTitle': ['PostGIS outbreak radar'],
+  'landing.feature.mapTitle': ['PostGIS outbreak radar', 'Радар за огнища с PostGIS'],
   'landing.feature.mapText': [
     'Geotagged detections build a regional map, so growers see active threats before they reach their fields.',
     'Засичанията с геолокация изграждат регионална карта, така че земеделците виждат активните заплахи, преди да стигнат до нивите им.',
@@ -75,8 +75,8 @@ export const landing = defineMessages({
     'Each region (up to 8) and the full image are classified into crop, plant part and condition. Result: {species} {disease} in {ms} ms.',
     'Всяка област (до 8) и цялата снимка се класифицират по култура, част от растението и състояние. Резултат: {species} {disease} за {ms} мс.',
   ],
-  'pipeline.step4.title': ['Certainty gate'],
-  'pipeline.step4.summary': ['Below {percent}% → “retake photo”'],
+  'pipeline.step4.title': ['Certainty gate', 'Праг на увереност'],
+  'pipeline.step4.summary': ['Below {percent}% → “retake photo”', 'Под {percent}% → „снимайте отново“'],
   'pipeline.step4.detail': [
     'Answers under {percent}% certainty, or the “unknown” class, are never shown as a diagnosis. The user is asked for a closer, clearer photo instead.',
     'Отговори със сигурност под {percent}% или класът „неизвестно“ никога не се показват като диагноза. Вместо това потребителят получава молба за по-близка и ясна снимка.',
