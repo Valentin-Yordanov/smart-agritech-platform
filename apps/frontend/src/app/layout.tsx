@@ -11,7 +11,7 @@ import { DEFAULT_LANGUAGE, LANGUAGE_COOKIE, isLanguage } from '@/i18n/config';
 const inter = Inter({ subsets: ['latin', 'cyrillic'] });
 
 export const metadata: Metadata = {
-  title: 'Smart AgriTech | AI Plant Pathology & Agronomy Platform',
+  title: 'Cat(p) | AI Plant Pathology & Agronomy Platform',
   description:
     'Dual-stage ONNX plant pathology diagnostics, RAG agronomic advisory, and regional crop disease outbreak intelligence.',
 };
@@ -38,7 +38,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className={`${inter.className} bg-background text-slate-900 antialiased`}>
+      <body className={`${inter.className} bg-background text-stone-900 antialiased`}>
         <Suspense fallback={null}>
           <LanguageShell>{children}</LanguageShell>
         </Suspense>

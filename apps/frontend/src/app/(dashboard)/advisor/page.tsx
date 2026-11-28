@@ -495,7 +495,7 @@ function AdvisorChatContent() {
             type="button"
             onClick={handleNewConsultation}
             disabled={creatingThread}
-            className="w-full bg-emerald-600 hover:bg-emerald-700"
+            className="w-full bg-clay-600 hover:bg-clay-700"
           >
             {creatingThread ? (
               <Loader2 className="mr-2 h-4 w-4 animate-spin" />
@@ -514,7 +514,7 @@ function AdvisorChatContent() {
               <Skeleton className="h-12 w-full rounded-lg" />
             </div>
           ) : threads.length === 0 ? (
-            <div className="px-3 py-8 text-center text-xs text-slate-500">
+            <div className="px-3 py-8 text-center text-xs text-stone-500">
               {t('advisor.noThreads')}
             </div>
           ) : (
@@ -531,15 +531,15 @@ function AdvisorChatContent() {
                     className={cn(
                       'group flex cursor-pointer items-center justify-between gap-2 rounded-lg px-3 py-2.5 text-sm transition-colors',
                       isSelected
-                        ? 'bg-emerald-100/80 font-semibold text-emerald-950'
-                        : 'text-slate-700 hover:bg-slate-200/60'
+                        ? 'bg-clay-100/80 font-semibold text-clay-950'
+                        : 'text-stone-700 hover:bg-stone-200/60'
                     )}
                   >
                     <div className="flex min-w-0 items-center gap-2">
                       <MessageSquareText
                         className={cn(
                           'h-4 w-4 shrink-0',
-                          isSelected ? 'text-emerald-700' : 'text-slate-400'
+                          isSelected ? 'text-clay-700' : 'text-stone-400'
                         )}
                       />
                       <span className="truncate">{thread.title}</span>
@@ -548,7 +548,7 @@ function AdvisorChatContent() {
                       type="button"
                       onClick={(e) => handleDeleteThread(e, thread.id)}
                       title={t('advisor.deleteThread')}
-                      className="rounded p-1 text-slate-400 opacity-0 transition-opacity group-hover:opacity-100 hover:bg-red-100 hover:text-red-600"
+                      className="rounded p-1 text-stone-400 opacity-0 transition-opacity group-hover:opacity-100 hover:bg-red-100 hover:text-red-600"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </button>
@@ -579,23 +579,23 @@ function AdvisorChatContent() {
                 <PanelLeftOpen className="h-4 w-4" />
               )}
             </Button>
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-100 text-emerald-700">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-clay-100 text-clay-700">
               <Bot className="h-4 w-4" />
             </div>
             <div>
-              <h1 className="text-sm font-bold text-slate-900">
+              <h1 className="text-sm font-bold text-stone-900">
                 {t('advisor.title')}
               </h1>
-              <p className="text-xs text-slate-500">{t('advisor.subtitle')}</p>
+              <p className="text-xs text-stone-500">{t('advisor.subtitle')}</p>
             </div>
           </div>
         </div>
 
         {/* Pinned Diagnosis Context Banner */}
         {diagnosisContext && (
-          <div className="flex items-center justify-between gap-4 border-b border-emerald-200 bg-emerald-50 px-4 py-3">
+          <div className="flex items-center justify-between gap-4 border-b border-clay-200 bg-clay-50 px-4 py-3">
             <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-emerald-200 bg-card">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-clay-200 bg-card">
                 {bannerImage ? (
                   /* eslint-disable-next-line @next/next/no-img-element */
                   <img
@@ -608,12 +608,12 @@ function AdvisorChatContent() {
                     className="h-full w-full object-cover"
                   />
                 ) : (
-                  <Sprout className="h-5 w-5 text-emerald-600" />
+                  <Sprout className="h-5 w-5 text-clay-600" />
                 )}
               </div>
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="truncate text-sm font-semibold text-slate-900">
+                  <span className="truncate text-sm font-semibold text-stone-900">
                     {crop(diagnosisContext.speciesName ?? '')} —{' '}
                     {condition(diagnosisContext.diseaseName ?? '')}
                   </span>
@@ -622,7 +622,7 @@ function AdvisorChatContent() {
                       'gap-1 text-[11px]',
                       diagnosisContext.isHealthy
                         ? 'bg-emerald-600 text-white'
-                        : 'bg-amber-500 text-slate-950'
+                        : 'bg-amber-500 text-stone-950'
                     )}
                   >
                     {diagnosisContext.isHealthy ? (
@@ -637,7 +637,7 @@ function AdvisorChatContent() {
                     })}
                   </Badge>
                 </div>
-                <p className="text-xs text-slate-600">
+                <p className="text-xs text-stone-600">
                   {t('advisor.contextActive')}
                 </p>
               </div>
@@ -648,7 +648,7 @@ function AdvisorChatContent() {
               size="icon"
               onClick={handleDismissDiagnosis}
               title={t('advisor.clearContext')}
-              className="shrink-0 text-slate-500 hover:text-slate-900"
+              className="shrink-0 text-stone-500 hover:text-stone-900"
             >
               <X className="h-4 w-4" />
             </Button>
@@ -664,13 +664,13 @@ function AdvisorChatContent() {
             </div>
           ) : messages.length === 0 ? (
             <div className="flex h-full flex-col items-center justify-center text-center">
-              <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-700">
+              <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-clay-100 text-clay-700">
                 <Sparkles className="h-7 w-7" />
               </div>
-              <h2 className="text-lg font-bold text-slate-900">
+              <h2 className="text-lg font-bold text-stone-900">
                 {t('advisor.emptyTitle')}
               </h2>
-              <p className="mt-1 max-w-md text-sm text-slate-500">
+              <p className="mt-1 max-w-md text-sm text-stone-500">
                 {t('advisor.emptyText')}
               </p>
 
@@ -681,7 +681,7 @@ function AdvisorChatContent() {
                     type="button"
                     onClick={() => handleSendMessage(t(chipKey))}
                     disabled={sending}
-                    className="press rounded-full border border-emerald-200 bg-emerald-50/70 px-4 py-2 text-xs font-medium text-emerald-900 hover:bg-emerald-100 disabled:opacity-60"
+                    className="press rounded-full border border-clay-200 bg-clay-50/70 px-4 py-2 text-xs font-medium text-clay-900 hover:bg-clay-100 disabled:opacity-60"
                   >
                     {t(chipKey)}
                   </button>
@@ -706,8 +706,8 @@ function AdvisorChatContent() {
                       className={cn(
                         'max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed md:max-w-[75%]',
                         isUser
-                          ? 'bg-emerald-600 text-white'
-                          : 'border border-border bg-muted/60 text-slate-900'
+                          ? 'bg-clay-600 text-white'
+                          : 'border border-border bg-muted/60 text-stone-900'
                       )}
                     >
                       {msg.attachments && msg.attachments.length > 0 && (
@@ -719,7 +719,7 @@ function AdvisorChatContent() {
                       {isUser ? (
                         <p className="whitespace-pre-wrap">{msg.content}</p>
                       ) : (
-                        <div className="space-y-2 text-sm leading-relaxed text-slate-800 [&_h1]:mt-3 [&_h1]:text-base [&_h1]:font-bold [&_h2]:mt-3 [&_h2]:text-sm [&_h2]:font-bold [&_h3]:mt-2.5 [&_h3]:text-sm [&_h3]:font-semibold [&_li]:ml-4 [&_li]:list-disc [&_ol>li]:list-decimal [&_p]:my-1.5 [&_strong]:font-semibold">
+                        <div className="space-y-2 text-sm leading-relaxed text-stone-800 [&_h1]:mt-3 [&_h1]:text-base [&_h1]:font-bold [&_h2]:mt-3 [&_h2]:text-sm [&_h2]:font-bold [&_h3]:mt-2.5 [&_h3]:text-sm [&_h3]:font-semibold [&_li]:ml-4 [&_li]:list-disc [&_ol>li]:list-decimal [&_p]:my-1.5 [&_strong]:font-semibold">
                           <ReactMarkdown
                             remarkPlugins={[remarkGfm]}
                             components={{
@@ -731,7 +731,7 @@ function AdvisorChatContent() {
                                 </div>
                               ),
                               thead: ({ children }) => (
-                                <thead className="bg-slate-100 text-slate-900">
+                                <thead className="bg-stone-100 text-stone-900">
                                   {children}
                                 </thead>
                               ),
@@ -755,7 +755,7 @@ function AdvisorChatContent() {
 
                     {!isUser && sources && sources.length > 0 && (
                       <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                        <span className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-500">
+                        <span className="inline-flex items-center gap-1 text-[11px] font-medium text-stone-500">
                           <BookOpen className="h-3 w-3" />
                           {t('advisor.sources')}
                         </span>
@@ -763,7 +763,7 @@ function AdvisorChatContent() {
                           <Badge
                             key={`${msg.id}-src-${src}-${idx}`}
                             variant="outline"
-                            className="border-emerald-200 bg-emerald-50/60 text-[11px] text-emerald-800"
+                            className="border-clay-200 bg-clay-50/60 text-[11px] text-clay-800"
                           >
                             {src}
                           </Badge>
@@ -776,8 +776,8 @@ function AdvisorChatContent() {
 
               {sending && (
                 <div className="reveal flex items-start">
-                  <div className="flex items-center gap-2 rounded-2xl border border-border bg-muted/60 px-4 py-3 text-sm text-slate-600">
-                    <Loader2 className="h-4 w-4 animate-spin text-emerald-600" />
+                  <div className="flex items-center gap-2 rounded-2xl border border-border bg-muted/60 px-4 py-3 text-sm text-stone-600">
+                    <Loader2 className="h-4 w-4 animate-spin text-clay-600" />
                     <span>
                       {t(
                         sendingFiles ? 'advisor.reading' : 'advisor.consulting'
@@ -819,7 +819,7 @@ function AdvisorChatContent() {
           className="relative border-t border-border bg-muted/60 p-4"
         >
           {dragging && (
-            <div className="pointer-events-none absolute inset-1.5 z-10 flex items-center justify-center rounded-lg border-2 border-dashed border-emerald-500 bg-emerald-50/90 text-sm font-semibold text-emerald-800">
+            <div className="pointer-events-none absolute inset-1.5 z-10 flex items-center justify-center rounded-lg border-2 border-dashed border-clay-500 bg-clay-50/90 text-sm font-semibold text-clay-800">
               <Paperclip className="mr-2 h-4 w-4" />
               {t('advisor.dropHere')}
             </div>
@@ -871,7 +871,7 @@ function AdvisorChatContent() {
             <Button
               type="submit"
               disabled={!canSend}
-              className="h-11 bg-emerald-700 px-4 text-white hover:bg-emerald-800"
+              className="h-11 bg-clay-700 px-4 text-white hover:bg-clay-800"
             >
               {sending ? (
                 <Loader2 className="h-4 w-4 animate-spin" />

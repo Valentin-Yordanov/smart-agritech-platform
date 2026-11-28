@@ -6,19 +6,19 @@ export const auth = defineMessages({
   'auth.password': ['Password', 'Парола'],
   'auth.fullName': ['Full Name', 'Име и фамилия'],
 
-  'auth.login.title': ['Sign in to Smart AgriTech', 'Вход в Smart AgriTech'],
+  'auth.login.title': ['Sign in to Cat(p)', 'Вход в Кат(п)'],
   'auth.login.description': [
     'Access AI crop diagnostics, RAG advisory, and outbreak maps',
     'Достъп до ИИ диагностика на културите, RAG съветник и карти на огнищата',
   ],
   'auth.login.submit': ['Sign In', 'Вход'],
   'auth.login.submitting': ['Signing in...', 'Влизане...'],
-  'auth.login.welcome': ['Welcome back to Smart AgriTech', 'Добре дошли отново в Smart AgriTech'],
+  'auth.login.welcome': ['Welcome back to Cat(p)', 'Добре дошли отново в Кат(п)'],
   'auth.login.invalid': ['Invalid email or password', 'Грешен имейл или парола'],
   'auth.login.noAccount': ["Don't have an account?", 'Нямате акаунт?'],
   'auth.login.createOne': ['Create one', 'Създайте'],
 
-  'auth.register.title': ['Create AgriTech Account', 'Създаване на акаунт в AgriTech'],
+  'auth.register.title': ['Create a Cat(p) account', 'Създаване на акаунт в Кат(п)'],
   'auth.register.description': [
     'Join agronomists and growers using AI-assisted crop protection',
     'Присъединете се към агрономи и земеделци, които ползват ИИ за защита на културите',

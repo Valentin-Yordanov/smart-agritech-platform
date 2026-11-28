@@ -153,7 +153,7 @@ export function DetectionCanvas({
   }, [drawDetections, imageUrl]);
 
   return (
-    <div className="relative flex w-full items-center justify-center overflow-hidden rounded-xl border border-border bg-slate-950">
+    <div className="relative flex w-full items-center justify-center overflow-hidden rounded-xl border border-border bg-stone-950">
       <div className="relative inline-block max-w-full">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img

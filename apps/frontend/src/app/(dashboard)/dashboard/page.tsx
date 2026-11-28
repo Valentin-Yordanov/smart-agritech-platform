@@ -114,7 +114,7 @@ export default function DashboardOverviewPage() {
   }, [history, filter]);
 
   const STAT_CARDS: { key: HistoryFilter; label: string; icon: typeof ScanLine; tone: string }[] = [
-    { key: 'all', label: t('dash.stat.all'), icon: History, tone: 'text-slate-700 bg-slate-100' },
+    { key: 'all', label: t('dash.stat.all'), icon: History, tone: 'text-stone-700 bg-stone-100' },
     { key: 'alerts', label: t('dash.stat.alerts'), icon: AlertTriangle, tone: 'text-amber-700 bg-amber-50' },
     { key: 'healthy', label: t('dash.stat.healthy'), icon: ShieldCheck, tone: 'text-emerald-700 bg-emerald-50' },
     { key: 'uncertain', label: t('dash.stat.uncertain'), icon: HelpCircle, tone: 'text-sky-700 bg-sky-50' },
@@ -125,10 +125,10 @@ export default function DashboardOverviewPage() {
       {/* Welcome Header */}
       <div className="surface bg-field-grid flex flex-col justify-between gap-4 p-6 sm:flex-row sm:items-center">
         <div className="space-y-1">
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+          <h1 className="text-2xl font-bold tracking-tight text-stone-900">
             {user?.fullName ? t('dash.welcomeName', { name: user.fullName.split(' ')[0] }) : t('dash.welcome')}
           </h1>
-          <p className="text-sm text-slate-600">
+          <p className="text-sm text-stone-600">
             {t('dash.intro', { version: MODEL_INFO.version, classes: MODEL_INFO.classCount, crops: MODEL_INFO.cropCount })}
           </p>
         </div>
@@ -136,7 +136,7 @@ export default function DashboardOverviewPage() {
           href="/scan"
           className={cn(
             buttonVariants({ size: 'default' }),
-            'shrink-0 bg-emerald-700 text-white shadow-sm shadow-emerald-900/20 hover:bg-emerald-800'
+            'shrink-0 bg-clay-700 text-white shadow-sm shadow-clay-900/20 hover:bg-clay-800'
           )}
         >
           <ScanLine className="mr-2 h-4 w-4" />
@@ -155,8 +155,8 @@ export default function DashboardOverviewPage() {
               onClick={() => setFilter(key)}
               aria-pressed={active}
               className={cn(
-                'surface lift p-4 text-left outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/50',
-                active && 'border-emerald-400 ring-2 ring-emerald-500/20'
+                'surface lift p-4 text-left outline-none focus-visible:ring-2 focus-visible:ring-clay-500/50',
+                active && 'border-clay-400 ring-2 ring-clay-500/20'
               )}
             >
               <span className={cn('flex h-8 w-8 items-center justify-center rounded-lg', tone)}>
@@ -165,9 +165,9 @@ export default function DashboardOverviewPage() {
               {history === null ? (
                 <Skeleton className="mt-3 h-7 w-10" />
               ) : (
-                <p className="mt-3 text-2xl font-bold tracking-tight text-slate-900 tabular-nums">{stats[key]}</p>
+                <p className="mt-3 text-2xl font-bold tracking-tight text-stone-900 tabular-nums">{stats[key]}</p>
               )}
-              <p className="text-xs text-slate-500">{label}</p>
+              <p className="text-xs text-stone-500">{label}</p>
             </button>
           );
         })}
@@ -178,14 +178,14 @@ export default function DashboardOverviewPage() {
         <section className="surface flex flex-col lg:col-span-2">
           <div className="flex items-center justify-between gap-2 border-b border-border/80 px-5 py-3.5">
             <div>
-              <h2 className="text-sm font-semibold text-slate-900">{t('dash.recent')}</h2>
-              <p className="text-xs text-slate-500">{t('dash.savedLocal')}</p>
+              <h2 className="text-sm font-semibold text-stone-900">{t('dash.recent')}</h2>
+              <p className="text-xs text-stone-500">{t('dash.savedLocal')}</p>
             </div>
             {history && history.length > 0 && (
               <button
                 type="button"
                 onClick={clearScanHistory}
-                className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs text-slate-500 transition-colors hover:bg-muted hover:text-slate-800"
+                className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs text-stone-500 transition-colors hover:bg-muted hover:text-stone-800"
               >
                 <Trash2 className="h-3.5 w-3.5" />
                 {t('dash.clear')}
@@ -201,11 +201,11 @@ export default function DashboardOverviewPage() {
             </div>
           ) : visibleHistory.length === 0 ? (
             <div className="flex flex-1 flex-col items-center justify-center gap-2 px-6 py-12 text-center">
-              <ScanLine className="h-8 w-8 text-slate-300" />
-              <p className="text-sm font-medium text-slate-700">
+              <ScanLine className="h-8 w-8 text-stone-300" />
+              <p className="text-sm font-medium text-stone-700">
                 {history.length === 0 ? t('dash.noScans') : t('dash.noMatch')}
               </p>
-              <p className="max-w-xs text-xs text-slate-500">
+              <p className="max-w-xs text-xs text-stone-500">
                 {history.length === 0 ? t('dash.noScansHint') : t('dash.noMatchHint')}
               </p>
               {history.length === 0 && (
@@ -229,10 +229,10 @@ export default function DashboardOverviewPage() {
             <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-red-50 text-red-600">
               <Radar className="h-4 w-4" />
             </span>
-            <h2 className="text-sm font-semibold text-slate-900">{t('dash.radar')}</h2>
+            <h2 className="text-sm font-semibold text-stone-900">{t('dash.radar')}</h2>
           </div>
           {outbreakError ? (
-            <p className="mt-4 text-sm text-slate-500">{t('dash.radarUnavailable')}</p>
+            <p className="mt-4 text-sm text-stone-500">{t('dash.radarUnavailable')}</p>
           ) : outbreaks === null ? (
             <div className="mt-4 space-y-2">
               <Skeleton className="h-9 w-16" />
@@ -241,10 +241,10 @@ export default function DashboardOverviewPage() {
             </div>
           ) : (
             <div className="mt-4 space-y-1">
-              <p className="text-3xl font-bold tracking-tight text-slate-900 tabular-nums">{outbreaks.active}</p>
-              <p className="text-xs text-slate-500">{t('dash.radarActive')}</p>
+              <p className="text-3xl font-bold tracking-tight text-stone-900 tabular-nums">{outbreaks.active}</p>
+              <p className="text-xs text-stone-500">{t('dash.radarActive')}</p>
               {outbreaks.topThreat && (
-                <p className="pt-2 text-sm text-slate-700">
+                <p className="pt-2 text-sm text-stone-700">
                   {t('dash.radarTop')}{' '}
                   <span className="font-semibold">
                     {outbreaks.topThreat.species ? crop(outbreaks.topThreat.species) : t('dash.radarCrop')} —{' '}
@@ -256,7 +256,7 @@ export default function DashboardOverviewPage() {
           )}
           <Link
             href="/outbreaks"
-            className="group mt-auto inline-flex items-center gap-1 pt-5 text-xs font-semibold text-emerald-700 hover:text-emerald-800"
+            className="group mt-auto inline-flex items-center gap-1 pt-5 text-xs font-semibold text-clay-700 hover:text-clay-800"
           >
             {t('dash.openMap')}
             <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
@@ -270,14 +270,14 @@ export default function DashboardOverviewPage() {
           <Link
             key={href}
             href={href}
-            className="surface lift group flex flex-col p-4 outline-none hover:border-emerald-300 focus-visible:ring-2 focus-visible:ring-emerald-500/50"
+            className="surface lift group flex flex-col p-4 outline-none hover:border-clay-300 focus-visible:ring-2 focus-visible:ring-clay-500/50"
           >
-            <Icon className="h-5 w-5 text-emerald-700" />
-            <h3 className="mt-3 text-sm font-semibold text-slate-900 transition-colors group-hover:text-emerald-700">
+            <Icon className="h-5 w-5 text-clay-700" />
+            <h3 className="mt-3 text-sm font-semibold text-stone-900 transition-colors group-hover:text-clay-700">
               {t(`dash.mod.${id}.title` as MessageKey)}
             </h3>
-            <p className="mt-1 flex-1 text-xs leading-relaxed text-slate-500">{t(`dash.mod.${id}.text` as MessageKey)}</p>
-            <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-emerald-700">
+            <p className="mt-1 flex-1 text-xs leading-relaxed text-stone-500">{t(`dash.mod.${id}.text` as MessageKey)}</p>
+            <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-clay-700">
               {t(`dash.mod.${id}.cta` as MessageKey)}
               <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
             </span>
@@ -303,16 +303,16 @@ function HistoryRow({ item }: { item: ScanHistoryItem }) {
         <Icon className="h-4 w-4" />
       </span>
       <div className="min-w-0 flex-1">
-        <p className="truncate text-sm font-medium text-slate-900">
+        <p className="truncate text-sm font-medium text-stone-900">
           {item.uncertain ? t('result.uncertain') : `${crop(item.speciesName)} — ${condition(item.diseaseName)}`}
         </p>
-        <p className="flex items-center gap-1.5 text-xs text-slate-500">
+        <p className="flex items-center gap-1.5 text-xs text-stone-500">
           {item.mode === 'cloud' ? <Cloud className="h-3 w-3" /> : <WifiOff className="h-3 w-3" />}
           {item.mode === 'cloud' ? t('dash.mode.cloud') : t('dash.mode.offline')} · {timeAgo(item.createdAt, t)}
         </p>
       </div>
-      <span className="text-sm font-semibold text-slate-700 tabular-nums">{(item.confidence * 100).toFixed(0)}%</span>
-      {item.id && <ArrowRight className="h-3.5 w-3.5 text-slate-300 transition-transform group-hover:translate-x-0.5 group-hover:text-emerald-600" />}
+      <span className="text-sm font-semibold text-stone-700 tabular-nums">{(item.confidence * 100).toFixed(0)}%</span>
+      {item.id && <ArrowRight className="h-3.5 w-3.5 text-stone-300 transition-transform group-hover:translate-x-0.5 group-hover:text-clay-600" />}
     </div>
   );
 

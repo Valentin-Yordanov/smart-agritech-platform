@@ -17,20 +17,20 @@ export function RouteFallback({ kind, onRetry }: { kind: 'error' | 'not-found'; 
       <div
         className={cn(
           'mb-4 flex h-14 w-14 items-center justify-center rounded-2xl',
-          isError ? 'bg-amber-100 text-amber-700' : 'bg-emerald-100 text-emerald-700'
+          isError ? 'bg-amber-100 text-amber-700' : 'bg-clay-100 text-clay-700'
         )}
       >
         <Icon className="h-7 w-7" />
       </div>
-      <h1 className="text-xl font-bold text-slate-900">
+      <h1 className="text-xl font-bold text-stone-900">
         {t(isError ? 'common.errorTitle' : 'common.notFoundTitle')}
       </h1>
-      <p className="mt-2 max-w-md text-sm text-slate-600">
+      <p className="mt-2 max-w-md text-sm text-stone-600">
         {t(isError ? 'common.errorGeneric' : 'common.notFoundText')}
       </p>
       <div className="mt-6 flex flex-wrap justify-center gap-2">
         {onRetry && (
-          <Button type="button" onClick={onRetry} className="bg-emerald-700 text-white hover:bg-emerald-800">
+          <Button type="button" onClick={onRetry} className="bg-clay-700 text-white hover:bg-clay-800">
             {t('common.retry')}
           </Button>
         )}

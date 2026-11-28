@@ -1,6 +1,7 @@
 import { defineMessages } from '@/i18n/config';
 
 export const common = defineMessages({
+  'brand.name': ['Cat(p)', 'Кат(п)'],
   'lang.switchTo': ['Switch to Bulgarian', 'Превключи на английски'],
 
   'nav.overview': ['Overview', 'Табло'],
@@ -39,8 +40,8 @@ export const common = defineMessages({
     'Обучен върху набори от данни с отворен лиценз (CC BY, CC0, MIT). Пълни авторства:',
   ],
   'footer.copyright': [
-    '© Smart AgriTech · Model release {version}',
-    '© Smart AgriTech · Версия на модела {version}',
+    '© Cat(p) · Model release {version}',
+    '© Кат(п) · Версия на модела {version}',
   ],
   'footer.disclaimer': [
     "AI results support, but do not replace, an agronomist's field inspection.",

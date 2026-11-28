@@ -67,16 +67,16 @@ export default function OutbreakMap({ points }: OutbreakMapProps) {
 
       // Popup is built with textContent only, so API strings can never inject HTML
       const popup = () => {
-        const root = el('div', 'min-w-[210px] space-y-2 p-0.5 text-slate-900');
+        const root = el('div', 'min-w-[210px] space-y-2 p-0.5 text-stone-900');
         const head = el('div', 'flex items-center justify-between gap-2');
         const badge = el('span', 'inline-block rounded-full px-2 py-0.5 text-[10px] font-semibold text-white', t(style.labelKey));
         badge.style.backgroundColor = style.fillColor;
-        head.append(badge, el('span', 'text-[11px] font-medium text-slate-500', `${(point.confidence * 100).toFixed(1)}%`));
+        head.append(badge, el('span', 'text-[11px] font-medium text-stone-500', `${(point.confidence * 100).toFixed(1)}%`));
 
         const body = el('div', '');
         body.append(
-          el('p', 'text-sm font-bold text-slate-900', crop(point.speciesName)),
-          el('p', 'text-xs font-medium text-slate-700', condition(point.diseaseName))
+          el('p', 'text-sm font-bold text-stone-900', crop(point.speciesName)),
+          el('p', 'text-xs font-medium text-stone-700', condition(point.diseaseName))
         );
 
         const when = new Date(point.createdAt).toLocaleString(lang === 'bg' ? 'bg-BG' : 'en-GB', {
@@ -85,10 +85,10 @@ export default function OutbreakMap({ points }: OutbreakMapProps) {
           hour: '2-digit',
           minute: '2-digit',
         });
-        const detected = el('p', 'text-[11px] text-slate-500', `${t('map.detected')} ${when}`);
+        const detected = el('p', 'text-[11px] text-stone-500', `${t('map.detected')} ${when}`);
 
         const href = `/advisor?diagnosisId=${encodeURIComponent(point.id)}`;
-        const link = el('a', 'inline-block text-xs font-semibold text-emerald-700 hover:underline', t('map.consult'));
+        const link = el('a', 'inline-block text-xs font-semibold text-clay-700 hover:underline', t('map.consult'));
         link.href = href;
         link.addEventListener('click', (event) => {
           if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;

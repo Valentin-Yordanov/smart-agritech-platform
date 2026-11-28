@@ -54,32 +54,32 @@ export function ConfidenceBreakdown({ confidence, uncertain }: { confidence: num
   return (
     <div className="space-y-2.5">
       <div className="flex items-center justify-between gap-2">
-        <span className="text-xs font-medium text-slate-700">{t('conf.label')}</span>
+        <span className="text-xs font-medium text-stone-700">{t('conf.label')}</span>
         <span className={cn('rounded-full border px-2 py-0.5 text-[11px] font-semibold', level.tone)}>{t(level.labelKey)}</span>
       </div>
 
       <div className="flex items-end gap-3">
-        <span className="text-3xl font-bold tracking-tight text-slate-900 tabular-nums">{pct.toFixed(1)}%</span>
-        <span className="pb-1 text-xs text-slate-500">{t('conf.gate', { percent: gatePercent })}</span>
+        <span className="text-3xl font-bold tracking-tight text-stone-900 tabular-nums">{pct.toFixed(1)}%</span>
+        <span className="pb-1 text-xs text-stone-500">{t('conf.gate', { percent: gatePercent })}</span>
       </div>
 
       <div className="relative pt-1 pb-4">
-        <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-200">
+        <div className="h-2.5 w-full overflow-hidden rounded-full bg-stone-200">
           <div className={cn('h-full rounded-full transition-[width] duration-700 ease-out', level.bar)} style={{ width: `${shown}%` }} />
         </div>
-        <div className="absolute top-0 h-[18px] w-0.5 rounded bg-slate-900" style={{ left: `${THRESHOLD * 100}%` }} />
+        <div className="absolute top-0 h-[18px] w-0.5 rounded bg-stone-900" style={{ left: `${THRESHOLD * 100}%` }} />
         <span
-          className="absolute top-5 -translate-x-1/2 text-[10px] font-semibold text-slate-600"
+          className="absolute top-5 -translate-x-1/2 text-[10px] font-semibold text-stone-600"
           style={{ left: `${THRESHOLD * 100}%` }}
         >
           {THRESHOLD.toFixed(2)}
         </span>
-        <span className="absolute top-5 left-0 text-[10px] text-slate-400">0</span>
-        <span className="absolute top-5 right-0 text-[10px] text-slate-400">1.0</span>
+        <span className="absolute top-5 left-0 text-[10px] text-stone-400">0</span>
+        <span className="absolute top-5 right-0 text-[10px] text-stone-400">1.0</span>
       </div>
 
-      <p className="flex items-start gap-1.5 text-xs leading-relaxed text-slate-600">
-        <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-400" />
+      <p className="flex items-start gap-1.5 text-xs leading-relaxed text-stone-600">
+        <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-stone-400" />
         {t(level.textKey, { percent: gatePercent })}
       </p>
     </div>

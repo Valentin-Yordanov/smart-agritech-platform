@@ -7,7 +7,7 @@ export const knowledge = defineMessages({
     'Explore symptom checklists, biological controls, and FRAC/IRAC chemical rotation tables grounded in our ChromaDB RAG knowledge corpus.',
     'Разгледайте списъци със симптоми, биологични методи за борба и таблици за химична ротация по FRAC/IRAC, базирани на нашата ChromaDB RAG база знания.',
   ],
-  'kb.metaTitle': ['Crop & Pathology Encyclopedia | Smart AgriTech', 'Енциклопедия на културите и болестите | Smart AgriTech'],
+  'kb.metaTitle': ['Crop & Pathology Encyclopedia | Cat(p)', 'Енциклопедия на културите и болестите | Кат(п)'],
   'kb.metaDescription': [
     'Verified Integrated Pest Management (IPM) protocols, FRAC/IRAC fungicide rotations, and diagnostic symptoms for key regional crops.',
     'Проверени протоколи за интегрирана защита от вредители (IPM), ротации на фунгициди по FRAC/IRAC и диагностични симптоми за основните регионални култури.',

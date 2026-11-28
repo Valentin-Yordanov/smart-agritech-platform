@@ -4,6 +4,23 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Brand palette sampled from the Cat(p) logo: terracotta ground (#c05a48 = clay-500) and brush ink.
+   clay is the brand/interactive colour; emerald stays reserved for "healthy / verified" states. */
+@theme {
+  --color-clay-50: #fcf4f1;
+  --color-clay-100: #f8e4dd;
+  --color-clay-200: #f0c6b9;
+  --color-clay-300: #e4a08d;
+  --color-clay-400: #d47b65;
+  --color-clay-500: #c05a48;
+  --color-clay-600: #a64838;
+  --color-clay-700: #873a2e;
+  --color-clay-800: #6c3027;
+  --color-clay-900: #562821;
+  --color-clay-950: #2f130f;
+  --color-ink: #2e1a12;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -49,38 +66,39 @@
 }
 
 :root {
-  --background: oklch(0.982 0.006 110);
-  --foreground: oklch(0.21 0.02 150);
-  --card: oklch(0.997 0.003 110);
-  --card-foreground: oklch(0.21 0.02 150);
-  --popover: oklch(0.997 0.003 110);
-  --popover-foreground: oklch(0.21 0.02 150);
-  --primary: oklch(0.5 0.12 160);
-  --primary-foreground: oklch(0.985 0.01 160);
-  --secondary: oklch(0.955 0.01 120);
-  --secondary-foreground: oklch(0.27 0.03 150);
-  --muted: oklch(0.955 0.01 115);
-  --muted-foreground: oklch(0.52 0.02 140);
-  --accent: oklch(0.95 0.03 160);
-  --accent-foreground: oklch(0.3 0.06 160);
+  /* Warm paper surfaces and ink-brown text, tinted toward the logo's terracotta hue */
+  --background: oklch(0.977 0.008 60);
+  --foreground: oklch(0.24 0.035 45);
+  --card: oklch(0.994 0.004 60);
+  --card-foreground: oklch(0.24 0.035 45);
+  --popover: oklch(0.994 0.004 60);
+  --popover-foreground: oklch(0.24 0.035 45);
+  --primary: oklch(0.47 0.11 33);
+  --primary-foreground: oklch(0.985 0.008 60);
+  --secondary: oklch(0.95 0.012 55);
+  --secondary-foreground: oklch(0.3 0.04 40);
+  --muted: oklch(0.95 0.012 55);
+  --muted-foreground: oklch(0.5 0.025 45);
+  --accent: oklch(0.94 0.03 40);
+  --accent-foreground: oklch(0.36 0.08 33);
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.9 0.012 110);
-  --input: oklch(0.89 0.012 110);
-  --ring: oklch(0.62 0.12 160);
-  --chart-1: oklch(0.6 0.13 160);
-  --chart-2: oklch(0.7 0.14 85);
-  --chart-3: oklch(0.55 0.09 220);
-  --chart-4: oklch(0.65 0.15 45);
-  --chart-5: oklch(0.45 0.05 150);
+  --border: oklch(0.895 0.016 55);
+  --input: oklch(0.885 0.016 55);
+  --ring: oklch(0.6 0.12 35);
+  --chart-1: oklch(0.58 0.13 33);
+  --chart-2: oklch(0.72 0.13 80);
+  --chart-3: oklch(0.55 0.08 230);
+  --chart-4: oklch(0.6 0.12 150);
+  --chart-5: oklch(0.38 0.05 45);
   --radius: 0.625rem;
-  --sidebar: oklch(0.975 0.008 110);
-  --sidebar-foreground: oklch(0.21 0.02 150);
-  --sidebar-primary: oklch(0.5 0.12 160);
-  --sidebar-primary-foreground: oklch(0.985 0.01 160);
-  --sidebar-accent: oklch(0.95 0.03 160);
-  --sidebar-accent-foreground: oklch(0.3 0.06 160);
-  --sidebar-border: oklch(0.9 0.012 110);
-  --sidebar-ring: oklch(0.62 0.12 160);
+  --sidebar: oklch(0.97 0.009 60);
+  --sidebar-foreground: oklch(0.24 0.035 45);
+  --sidebar-primary: oklch(0.47 0.11 33);
+  --sidebar-primary-foreground: oklch(0.985 0.008 60);
+  --sidebar-accent: oklch(0.94 0.03 40);
+  --sidebar-accent-foreground: oklch(0.36 0.08 33);
+  --sidebar-border: oklch(0.895 0.016 55);
+  --sidebar-ring: oklch(0.6 0.12 35);
 }
 
 .dark {
@@ -144,12 +162,12 @@
   }
 }
 @utility surface {
-  @apply rounded-xl border border-border/80 bg-card shadow-[0_1px_2px_rgb(30_50_30/0.04),0_4px_16px_-8px_rgb(30_50_30/0.08)];
+  @apply rounded-xl border border-border/80 bg-card shadow-[0_1px_2px_rgb(60_30_20/0.04),0_4px_16px_-8px_rgb(60_30_20/0.08)];
 }
 
 /* Tailwind 4 moves elements with the `translate`/`scale` properties, so those are what we transition */
 @utility lift {
-  @apply transition-[translate,scale,box-shadow,border-color] duration-200 ease-out hover:shadow-[0_2px_4px_rgb(30_50_30/0.05),0_12px_28px_-12px_rgb(30_50_30/0.18)] motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0;
+  @apply transition-[translate,scale,box-shadow,border-color] duration-200 ease-out hover:shadow-[0_2px_4px_rgb(60_30_20/0.05),0_12px_28px_-12px_rgb(60_30_20/0.18)] motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0;
 }
 
 /* Tactile press for clickable tiles and chips that are not <Button> */
@@ -188,7 +206,7 @@
 }
 
 @utility bg-field-grid {
-  background-image: radial-gradient(circle at 1px 1px, rgb(16 120 80 / 0.09) 1px, transparent 0);
+  background-image: radial-gradient(circle at 1px 1px, rgb(135 58 46 / 0.1) 1px, transparent 0);
   background-size: 22px 22px;
 }
 
@@ -198,8 +216,8 @@
 }
 
 @keyframes drop-pulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgb(16 185 129 / 0.35); }
-  50% { box-shadow: 0 0 0 10px rgb(16 185 129 / 0); }
+  0%, 100% { box-shadow: 0 0 0 0 rgb(192 90 72 / 0.35); }
+  50% { box-shadow: 0 0 0 10px rgb(192 90 72 / 0); }
 }
 
 .animate-scan-sweep {

@@ -205,11 +205,11 @@ export default function OutbreaksPage() {
       {/* Header */}
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="flex items-center gap-2 text-2xl font-bold tracking-tight text-slate-900">
-            <MapPin className="h-6 w-6 text-emerald-600" />
+          <h1 className="flex items-center gap-2 text-2xl font-bold tracking-tight text-stone-900">
+            <MapPin className="h-6 w-6 text-clay-600" />
             {t('out.title')}
           </h1>
-          <p className="text-sm text-slate-600">
+          <p className="text-sm text-stone-600">
             {t('out.subtitle')}
           </p>
         </div>
@@ -231,7 +231,7 @@ export default function OutbreaksPage() {
       {/* Filter Bar */}
       <div className="flex flex-col gap-3 rounded-xl border border-border bg-card p-4 sm:flex-row sm:items-center">
         <div className="relative flex-1">
-          <Search className="absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400" />
+          <Search className="absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-stone-400" />
           <Input
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
@@ -262,7 +262,7 @@ export default function OutbreaksPage() {
               setSearchQuery('');
               setActiveOnly(false);
             }}
-            className="shrink-0 text-slate-600"
+            className="shrink-0 text-stone-600"
           >
             {t('out.clearFilters')}
           </Button>
@@ -287,7 +287,7 @@ export default function OutbreaksPage() {
           <Card>
             <CardHeader className="pb-3">
               <CardTitle className="flex items-center gap-2 text-base">
-                <Activity className="h-4 w-4 text-emerald-600" />
+                <Activity className="h-4 w-4 text-clay-600" />
                 {t('out.telemetry')}
               </CardTitle>
               <CardDescription>
@@ -296,10 +296,10 @@ export default function OutbreaksPage() {
             </CardHeader>
             <CardContent className="grid grid-cols-2 gap-3">
               <div className="rounded-lg border border-border bg-muted/60 p-3">
-                <p className="text-xs font-medium text-slate-500">
+                <p className="text-xs font-medium text-stone-500">
                   {t('out.geoScans')}
                 </p>
-                <p className="mt-1 text-2xl font-bold text-slate-900">
+                <p className="mt-1 text-2xl font-bold text-stone-900">
                   {telemetry.totalScans}
                 </p>
               </div>
@@ -324,7 +324,7 @@ export default function OutbreaksPage() {
             <CardContent>
               {telemetry.topThreats.length === 0 ? (
                 <div className="space-y-3">
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-stone-500">
                     {t('out.noThreats')}
                   </p>
                   <Link
@@ -345,7 +345,7 @@ export default function OutbreaksPage() {
                       key={key}
                       className="flex items-center justify-between gap-2 text-xs"
                     >
-                      <span className="truncate font-medium text-slate-800">
+                      <span className="truncate font-medium text-stone-800">
                         {name}
                       </span>
                       <Badge
@@ -365,7 +365,7 @@ export default function OutbreaksPage() {
             <CardHeader className="pb-2">
               <CardTitle className="text-sm">{t('out.legend')}</CardTitle>
             </CardHeader>
-            <CardContent className="space-y-2 text-xs text-slate-600">
+            <CardContent className="space-y-2 text-xs text-stone-600">
               <div className="flex items-center gap-2">
                 <span className="h-3 w-3 rounded-full bg-red-500 ring-2 ring-red-700/40" />
                 <span>{t('out.legendConfirmed')}</span>

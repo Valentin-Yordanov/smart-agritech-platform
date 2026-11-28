@@ -95,7 +95,7 @@ export function CropCoverageExplorer() {
           })}
         </div>
         <div className="relative md:w-64">
-          <Search className="absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+          <Search className="absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-stone-400" />
           <Input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
@@ -108,7 +108,7 @@ export function CropCoverageExplorer() {
               type="button"
               onClick={() => setQuery('')}
               aria-label={t('coverage.clearSearch')}
-              className="absolute top-1/2 right-2 -translate-y-1/2 rounded p-0.5 text-slate-400 hover:text-slate-700"
+              className="absolute top-1/2 right-2 -translate-y-1/2 rounded p-0.5 text-stone-400 hover:text-stone-700"
             >
               <X className="h-3.5 w-3.5" />
             </button>
@@ -117,7 +117,7 @@ export function CropCoverageExplorer() {
       </div>
 
       {failed ? (
-        <p className="p-6 text-sm text-slate-500">{t('coverage.loadFailed')}</p>
+        <p className="p-6 text-sm text-stone-500">{t('coverage.loadFailed')}</p>
       ) : !crops ? (
         <div className="grid gap-4 p-4 md:grid-cols-[1fr_1.2fr]">
           <div className="flex flex-wrap gap-2">
@@ -128,7 +128,7 @@ export function CropCoverageExplorer() {
           <Skeleton className="h-48 rounded-lg" />
         </div>
       ) : visible.length === 0 ? (
-        <div className="p-8 text-center text-sm text-slate-500">
+        <div className="p-8 text-center text-sm text-stone-500">
           {t('coverage.noMatch', { query })}
         </div>
       ) : (
@@ -144,15 +144,15 @@ export function CropCoverageExplorer() {
                   className={cn(
                     'press inline-flex items-center gap-1.5 rounded-full border py-1.5 pr-3 pl-2 text-xs font-medium',
                     isActive
-                      ? 'border-emerald-600 bg-emerald-600 text-white shadow-sm'
-                      : 'bg-card text-slate-700 hover:border-emerald-300 hover:text-emerald-800'
+                      ? 'border-clay-600 bg-clay-600 text-white shadow-sm'
+                      : 'bg-card text-stone-700 hover:border-clay-300 hover:text-clay-800'
                   )}
                 >
                   <span aria-hidden className="text-sm leading-none">
                     {cropEmoji(crop.name)}
                   </span>
                   {cropName(crop.name)}
-                  <span className={cn('tabular-nums', isActive ? 'text-emerald-100' : 'text-slate-400')}>
+                  <span className={cn('tabular-nums', isActive ? 'text-clay-100' : 'text-stone-400')}>
                     {crop.conditions.length}
                   </span>
                 </button>
@@ -163,16 +163,16 @@ export function CropCoverageExplorer() {
           {activeCrop && (
             <div key={activeCrop.name + category} className="fade-swap space-y-4 p-5">
               <div>
-                <p className="text-xs font-semibold tracking-wider text-emerald-700 uppercase">
+                <p className="text-xs font-semibold tracking-wider text-clay-700 uppercase">
                   {t(`coverage.cat.${activeCrop.category}` as MessageKey)}
                 </p>
-                <h3 className="mt-0.5 flex items-center gap-2 text-lg font-bold text-slate-900">
+                <h3 className="mt-0.5 flex items-center gap-2 text-lg font-bold text-stone-900">
                   <span aria-hidden className="flex h-9 w-9 items-center justify-center rounded-xl bg-muted text-xl">
                     {cropEmoji(activeCrop.name)}
                   </span>
                   {cropName(activeCrop.name)}
                 </h3>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-stone-500">
                   {t(category === 'pests' ? 'coverage.summaryPests' : 'coverage.summary', {
                     count: activeConditions.length,
                     parts: parts.map((p) => partName(p)).join(', '),
@@ -181,7 +181,7 @@ export function CropCoverageExplorer() {
               </div>
               {parts.map((part) => (
                 <div key={part} className="space-y-1.5">
-                  <p className="flex items-center gap-1.5 text-[11px] font-semibold tracking-wider text-slate-500 uppercase">
+                  <p className="flex items-center gap-1.5 text-[11px] font-semibold tracking-wider text-stone-500 uppercase">
                     <span aria-hidden className="text-sm">
                       {partEmoji(part, activeCrop.name)}
                     </span>
@@ -199,7 +199,7 @@ export function CropCoverageExplorer() {
                               ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
                               : c.isPest
                                 ? 'border-orange-200 bg-orange-50 text-orange-800'
-                                : 'border-border bg-muted/60 text-slate-700'
+                                : 'border-border bg-muted/60 text-stone-700'
                           )}
                         >
                           {c.isPest && <span aria-hidden>{pestEmoji(c.className)}</span>}
@@ -240,13 +240,13 @@ function CategoryPill({
       aria-pressed={active}
       className={cn(
         'inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-colors',
-        active ? 'bg-slate-900 text-white' : 'bg-muted text-slate-700 hover:bg-emerald-50 hover:text-emerald-800'
+        active ? 'bg-stone-900 text-white' : 'bg-muted text-stone-700 hover:bg-clay-50 hover:text-clay-800'
       )}
     >
       {icon}
       {label}
       {count !== undefined && (
-        <span className={cn('tabular-nums', active ? 'text-slate-300' : 'text-slate-400')}>{count}</span>
+        <span className={cn('tabular-nums', active ? 'text-stone-300' : 'text-stone-400')}>{count}</span>
       )}
     </button>
   );

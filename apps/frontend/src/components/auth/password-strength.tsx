@@ -48,8 +48,8 @@ export function PasswordStrength({ password, id }: { password: string; id: strin
         {PASSWORD_RULES.map((rule) => {
           const ok = rule.test(password);
           return (
-            <li key={rule.key} className={cn('flex items-center gap-1.5', ok ? 'text-emerald-700' : 'text-slate-500')}>
-              {ok ? <Check className="h-3.5 w-3.5 shrink-0" /> : <X className="h-3.5 w-3.5 shrink-0 text-slate-400" />}
+            <li key={rule.key} className={cn('flex items-center gap-1.5', ok ? 'text-emerald-700' : 'text-stone-500')}>
+              {ok ? <Check className="h-3.5 w-3.5 shrink-0" /> : <X className="h-3.5 w-3.5 shrink-0 text-stone-400" />}
               {t(rule.key)}
             </li>
           );

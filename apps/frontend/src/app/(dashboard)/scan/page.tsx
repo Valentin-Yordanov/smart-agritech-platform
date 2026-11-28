@@ -421,10 +421,10 @@ export default function ScanPage() {
       {/* Header */}
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+          <h1 className="text-2xl font-bold tracking-tight text-stone-900">
             {t('scan.title')}
           </h1>
-          <p className="text-sm text-slate-600">
+          <p className="text-sm text-stone-600">
             {t('scan.subtitle', {
               detector: MODEL_INFO.detector,
               classifier: MODEL_INFO.classifier,
@@ -442,7 +442,7 @@ export default function ScanPage() {
             'inline-flex items-center gap-2.5 rounded-full border px-4 py-2 text-xs font-semibold transition-colors',
             offlineMode
               ? 'border-amber-300 bg-amber-50 text-amber-900'
-              : 'border-emerald-200 bg-emerald-50 text-emerald-900'
+              : 'border-clay-200 bg-clay-50 text-clay-900'
           )}
         >
           {offlineMode ? (
@@ -454,7 +454,7 @@ export default function ScanPage() {
             </>
           ) : (
             <>
-              <Wifi className="h-4 w-4 text-emerald-600" />
+              <Wifi className="h-4 w-4 text-clay-600" />
               <span>{t('scan.modeCloud')}</span>
             </>
           )}
@@ -500,15 +500,15 @@ export default function ScanPage() {
               }}
               onClick={() => fileInputRef.current?.click()}
               className={cn(
-                'group relative flex cursor-pointer flex-col items-center justify-center overflow-hidden rounded-xl border-2 border-dashed p-8 text-center transition-[border-color,background-color,box-shadow] duration-200 ease-out outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/50',
+                'group relative flex cursor-pointer flex-col items-center justify-center overflow-hidden rounded-xl border-2 border-dashed p-8 text-center transition-[border-color,background-color,box-shadow] duration-200 ease-out outline-none focus-visible:ring-2 focus-visible:ring-clay-500/50',
                 isDragging
-                  ? 'animate-drop-pulse scale-[1.02] border-emerald-500 bg-emerald-50'
-                  : 'border-slate-300 bg-muted/50 hover:border-emerald-400 hover:bg-emerald-50/40'
+                  ? 'animate-drop-pulse scale-[1.02] border-clay-500 bg-clay-50'
+                  : 'border-stone-300 bg-muted/50 hover:border-clay-400 hover:bg-clay-50/40'
               )}
             >
               {isDragging && (
                 <div className="pointer-events-none absolute inset-0 overflow-hidden">
-                  <div className="animate-scan-sweep h-1/2 w-full bg-gradient-to-b from-transparent via-emerald-200/50 to-transparent" />
+                  <div className="animate-scan-sweep h-1/2 w-full bg-gradient-to-b from-transparent via-clay-200/50 to-transparent" />
                 </div>
               )}
               <input
@@ -524,29 +524,29 @@ export default function ScanPage() {
               />
               <div
                 className={cn(
-                  'relative mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-emerald-100 text-emerald-700 transition-transform duration-200',
+                  'relative mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-clay-100 text-clay-700 transition-transform duration-200',
                   isDragging ? '-translate-y-1 scale-110' : 'group-hover:-translate-y-0.5'
                 )}
               >
                 <UploadCloud className={cn('h-6 w-6', isDragging && 'animate-bounce')} />
               </div>
-              <p className="relative text-sm font-semibold text-slate-800">
+              <p className="relative text-sm font-semibold text-stone-800">
                 {isDragging
                   ? t('scan.dropRelease')
                   : selectedFile
                     ? selectedFile.name
                     : t('scan.dropIdle')}
               </p>
-              <p className="relative mt-1 text-xs text-slate-500">
+              <p className="relative mt-1 text-xs text-stone-500">
                 {t('scan.dropSupports')}
               </p>
               <div className="relative mt-4 flex items-center gap-2">
-                <span className="inline-flex items-center gap-1 rounded-md bg-card px-2.5 py-1 text-xs font-medium text-slate-700 shadow-xs ring-1 ring-slate-200">
-                  <Camera className="h-3.5 w-3.5 text-emerald-600" />
+                <span className="inline-flex items-center gap-1 rounded-md bg-card px-2.5 py-1 text-xs font-medium text-stone-700 shadow-xs ring-1 ring-stone-200">
+                  <Camera className="h-3.5 w-3.5 text-clay-600" />
                   {t('scan.cameraReady')}
                 </span>
                 {selectedFile && (
-                  <span className="rounded-md bg-emerald-100 px-2.5 py-1 text-xs font-medium text-emerald-800">
+                  <span className="rounded-md bg-clay-100 px-2.5 py-1 text-xs font-medium text-clay-800">
                     {(selectedFile.size / 1024 / 1024).toFixed(2)} MB
                   </span>
                 )}
@@ -555,8 +555,8 @@ export default function ScanPage() {
 
             {/* Sample specimens */}
             <div className="space-y-2">
-              <p className="flex items-center gap-1.5 text-xs font-semibold text-slate-700">
-                <FlaskConical className="h-3.5 w-3.5 text-emerald-600" />
+              <p className="flex items-center gap-1.5 text-xs font-semibold text-stone-700">
+                <FlaskConical className="h-3.5 w-3.5 text-clay-600" />
                 {t('scan.samplesTitle')}
               </p>
               <div className="grid grid-cols-4 gap-2">
@@ -576,8 +576,8 @@ export default function ScanPage() {
                       className={cn(
                         'group/sample lift relative overflow-hidden rounded-lg border text-left disabled:opacity-60',
                         isActive
-                          ? 'border-emerald-500 ring-2 ring-emerald-500/30'
-                          : 'hover:border-emerald-300'
+                          ? 'border-clay-500 ring-2 ring-clay-500/30'
+                          : 'hover:border-clay-300'
                       )}
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -592,7 +592,7 @@ export default function ScanPage() {
                       </span>
                       {isLoading && (
                         <span className="absolute inset-0 flex items-center justify-center bg-white/60">
-                          <Loader2 className="h-4 w-4 animate-spin text-emerald-700" />
+                          <Loader2 className="h-4 w-4 animate-spin text-clay-700" />
                         </span>
                       )}
                     </button>
@@ -607,14 +607,14 @@ export default function ScanPage() {
                 <MapPin
                   className={cn(
                     'h-4 w-4',
-                    attachGeo ? 'text-emerald-600' : 'text-slate-400'
+                    attachGeo ? 'text-clay-600' : 'text-stone-400'
                   )}
                 />
                 <div>
-                  <p className="text-sm font-medium text-slate-900">
+                  <p className="text-sm font-medium text-stone-900">
                     {t('scan.geoTitle')}
                   </p>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-stone-500">
                     {coords
                       ? `${coords.lat}, ${coords.lng}`
                       : t('scan.geoHint')}
@@ -628,7 +628,7 @@ export default function ScanPage() {
                 onClick={handleToggleGeo}
                 disabled={locating || offlineMode}
                 className={
-                  attachGeo ? 'bg-emerald-600 hover:bg-emerald-700' : ''
+                  attachGeo ? 'bg-clay-600 hover:bg-clay-700' : ''
                 }
               >
                 {locating ? (
@@ -647,7 +647,7 @@ export default function ScanPage() {
                 type="button"
                 onClick={handleRunScan}
                 disabled={!selectedFile || isProcessing}
-                className="flex-1 bg-emerald-600 hover:bg-emerald-700"
+                className="flex-1 bg-clay-600 hover:bg-clay-700"
                 size="lg"
               >
                 {isProcessing ? (
@@ -673,8 +673,8 @@ export default function ScanPage() {
 
             {/* Live Multi-Stage Progress Tracker */}
             {isProcessing && (
-              <div className="space-y-2.5 rounded-xl border border-border bg-muted/60 p-4 text-slate-900">
-                <p className="text-xs font-semibold tracking-wider text-emerald-700 uppercase">
+              <div className="space-y-2.5 rounded-xl border border-border bg-muted/60 p-4 text-stone-900">
+                <p className="text-xs font-semibold tracking-wider text-clay-700 uppercase">
                   {t('scan.pipelineActive')}
                 </p>
                 {stage === 'offline_running' ? (
@@ -695,18 +695,18 @@ export default function ScanPage() {
                           className={cn(
                             'flex items-center gap-2.5 text-sm',
                             isDone
-                              ? 'text-emerald-700'
+                              ? 'text-clay-700'
                               : isCurrent
-                                ? 'font-medium text-slate-900'
-                                : 'text-slate-400'
+                                ? 'font-medium text-stone-900'
+                                : 'text-stone-400'
                           )}
                         >
                           {isDone ? (
-                            <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
+                            <CheckCircle2 className="h-4 w-4 shrink-0 text-clay-600" />
                           ) : isCurrent ? (
-                            <Loader2 className="h-4 w-4 shrink-0 animate-spin text-emerald-600" />
+                            <Loader2 className="h-4 w-4 shrink-0 animate-spin text-clay-600" />
                           ) : (
-                            <div className="h-4 w-4 shrink-0 rounded-full border border-slate-300" />
+                            <div className="h-4 w-4 shrink-0 rounded-full border border-stone-300" />
                           )}
                           <span>
                             {t(step.labelKey, {
@@ -741,7 +741,7 @@ export default function ScanPage() {
                 className={cn(
                   'gap-1.5',
                   result.mode === 'cloud'
-                    ? 'border-emerald-300 bg-emerald-50 text-emerald-800'
+                    ? 'border-clay-300 bg-clay-50 text-clay-800'
                     : 'border-amber-300 bg-amber-50 text-amber-800'
                 )}
               >
@@ -760,14 +760,14 @@ export default function ScanPage() {
                 />
                 {isProcessing && (
                   <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-xl">
-                    <div className="animate-scan-sweep h-1/3 w-full bg-gradient-to-b from-transparent via-emerald-300/40 to-transparent" />
+                    <div className="animate-scan-sweep h-1/3 w-full bg-gradient-to-b from-transparent via-clay-300/40 to-transparent" />
                   </div>
                 )}
               </div>
             ) : (
-              <div className="bg-field-grid flex h-72 flex-col items-center justify-center rounded-xl border border-dashed border-border text-slate-400">
+              <div className="bg-field-grid flex h-72 flex-col items-center justify-center rounded-xl border border-dashed border-border text-stone-400">
                 <Camera className="mb-2 h-10 w-10 stroke-[1.5]" />
-                <p className="text-sm font-medium text-slate-500">{t('scan.noSpecimen')}</p>
+                <p className="text-sm font-medium text-stone-500">{t('scan.noSpecimen')}</p>
                 <p className="mt-1 text-xs">{t('scan.noSpecimenHint')}</p>
               </div>
             )}
@@ -788,10 +788,10 @@ export default function ScanPage() {
               <div className="reveal space-y-5 rounded-xl border bg-muted/60 p-5">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
-                    <p className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+                    <p className="text-xs font-semibold tracking-wider text-stone-500 uppercase">
                       {t('scan.detected')}
                     </p>
-                    <h2 className="mt-1 text-xl font-bold text-slate-900">
+                    <h2 className="mt-1 text-xl font-bold text-stone-900">
                       {crop(result.speciesName)} — {condition(result.diseaseName)}
                     </h2>
                   </div>
@@ -801,7 +801,7 @@ export default function ScanPage() {
                       'gap-1.5 px-3 py-1 text-xs font-semibold',
                       result.isHealthy
                         ? 'bg-emerald-600 text-white hover:bg-emerald-600'
-                        : 'bg-amber-500 text-slate-950 hover:bg-amber-500'
+                        : 'bg-amber-500 text-stone-950 hover:bg-amber-500'
                     )}
                   >
                     {result.isHealthy ? (
@@ -828,7 +828,7 @@ export default function ScanPage() {
                       size="lg"
                       onClick={handleConsult}
                       disabled={consulting}
-                      className="w-full bg-emerald-600 hover:bg-emerald-700"
+                      className="w-full bg-clay-600 hover:bg-clay-700"
                     >
                       {consulting ? (
                         <Loader2 className="mr-2 h-4 w-4 animate-spin" />
@@ -837,7 +837,7 @@ export default function ScanPage() {
                       )}
                       {t('scan.consult')}
                     </Button>
-                    <p className="text-center text-xs text-slate-500">
+                    <p className="text-center text-xs text-stone-500">
                       {t(isOnline ? 'scan.consultHint' : 'scan.consultOfflineHint')}
                     </p>
                   </div>

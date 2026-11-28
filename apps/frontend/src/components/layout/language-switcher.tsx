@@ -17,11 +17,11 @@ export function LanguageSwitcher({ className }: { className?: string }) {
       title={t('lang.switchTo')}
       lang={target}
       className={cn(
-        'inline-flex h-7 shrink-0 items-center gap-1.5 rounded-md border border-border bg-card px-2 text-xs font-semibold text-slate-700 transition-colors hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-800',
+        'inline-flex h-7 shrink-0 items-center gap-1.5 rounded-md border border-border bg-card px-2 text-xs font-semibold text-stone-700 transition-colors hover:border-clay-300 hover:bg-clay-50 hover:text-clay-800',
         className
       )}
     >
-      <Globe className="h-3.5 w-3.5 text-emerald-600" />
+      <Globe className="h-3.5 w-3.5 text-clay-600" />
       {target === 'bg' ? 'БГ' : 'EN'}
     </button>
   );

@@ -172,7 +172,7 @@ export function AttachmentChips({
             item.status === 'error' ? 'border-red-300 bg-red-50' : 'border-border'
           )}
         >
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-md bg-muted text-slate-500">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-md bg-muted text-stone-500">
             {item.previewUrl ? (
               /* eslint-disable-next-line @next/next/no-img-element */
               <img src={item.previewUrl} alt="" className="h-full w-full object-cover" />
@@ -181,8 +181,8 @@ export function AttachmentChips({
             )}
           </span>
           <span className="min-w-0">
-            <span className="block truncate font-medium text-slate-800">{item.file.name}</span>
-            <span className="block text-[11px] text-slate-500">
+            <span className="block truncate font-medium text-stone-800">{item.file.name}</span>
+            <span className="block text-[11px] text-stone-500">
               {item.status === 'uploading' ? (
                 <span className="inline-flex items-center gap-1">
                   <Loader2 className="h-3 w-3 animate-spin" />
@@ -197,7 +197,7 @@ export function AttachmentChips({
           </span>
           {item.status === 'uploading' && (
             <span
-              className="absolute bottom-0 left-0 h-0.5 bg-emerald-600 transition-[width]"
+              className="absolute bottom-0 left-0 h-0.5 bg-clay-600 transition-[width]"
               style={{ width: `${item.progress}%` }}
               aria-hidden
             />
@@ -207,7 +207,7 @@ export function AttachmentChips({
             onClick={() => onRemove(item.id)}
             disabled={disabled}
             aria-label={t('advisor.removeFile', { name: item.file.name })}
-            className="absolute top-1/2 right-1 -translate-y-1/2 rounded p-1 text-slate-400 hover:bg-slate-200 hover:text-slate-700 disabled:opacity-50"
+            className="absolute top-1/2 right-1 -translate-y-1/2 rounded p-1 text-stone-400 hover:bg-stone-200 hover:text-stone-700 disabled:opacity-50"
           >
             <X className="h-3.5 w-3.5" />
           </button>
@@ -271,7 +271,7 @@ export function MessageAttachments({
             );
             const className = cn(
               'inline-flex max-w-[240px] items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium',
-              isUser ? 'bg-white/15 text-white hover:bg-white/25' : 'bg-card text-slate-700 ring-1 ring-border'
+              isUser ? 'bg-white/15 text-white hover:bg-white/25' : 'bg-card text-stone-700 ring-1 ring-border'
             );
             const title = a.status === 'unreadable' ? `${t('advisor.unreadable')}: ${a.summary}` : a.summary || a.name;
             return a.url ? (

@@ -39,7 +39,7 @@ const SECTIONS = [
 const RISK_STYLES = {
   Critical: 'border-red-200 bg-red-50 text-red-700',
   High: 'border-amber-200 bg-amber-50 text-amber-800',
-  Moderate: 'border-border bg-muted text-slate-700',
+  Moderate: 'border-border bg-muted text-stone-700',
 } as const;
 
 // Collapsible section built on <details>, so it works without client JS
@@ -61,19 +61,19 @@ function GuideSection({
   return (
     <details id={id} open className="surface group scroll-mt-24 overflow-hidden">
       <summary className="flex cursor-pointer list-none items-center gap-3 p-5 select-none hover:bg-muted/40 focus-visible:bg-muted/40 focus-visible:outline-none [&::-webkit-details-marker]:hidden">
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700">
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-clay-50 text-clay-700">
           <Icon className="h-5 w-5" />
         </span>
         <span className="min-w-0 flex-1">
-          <span className="flex items-center gap-2 text-base font-semibold text-slate-900">
+          <span className="flex items-center gap-2 text-base font-semibold text-stone-900">
             {title}
-            <span className="rounded-full bg-muted px-2 py-0.5 text-[11px] font-semibold text-slate-600 tabular-nums">
+            <span className="rounded-full bg-muted px-2 py-0.5 text-[11px] font-semibold text-stone-600 tabular-nums">
               {count}
             </span>
           </span>
-          <span className="block text-xs text-slate-500">{subtitle}</span>
+          <span className="block text-xs text-stone-500">{subtitle}</span>
         </span>
-        <ChevronDown className="h-4 w-4 shrink-0 text-slate-400 transition-[rotate] duration-200 ease-out group-open:rotate-180" />
+        <ChevronDown className="h-4 w-4 shrink-0 text-stone-400 transition-[rotate] duration-200 ease-out group-open:rotate-180" />
       </summary>
       {/* The animation replays each time the section opens, because the content goes from hidden to shown */}
       <div className="fade-swap border-t border-border/80 p-5">{children}</div>
@@ -81,7 +81,7 @@ function GuideSection({
   );
 }
 
-function StepList({ items, tone = 'emerald' }: { items: string[]; tone?: 'emerald' | 'slate' }) {
+function StepList({ items, tone = 'brand' }: { items: string[]; tone?: 'brand' | 'neutral' }) {
   return (
     <ol className="space-y-2.5">
       {items.map((item, i) => (
@@ -89,12 +89,12 @@ function StepList({ items, tone = 'emerald' }: { items: string[]; tone?: 'emeral
           <span
             className={cn(
               'flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold tabular-nums',
-              tone === 'emerald' ? 'bg-emerald-600 text-white' : 'bg-slate-800 text-white'
+              tone === 'brand' ? 'bg-clay-600 text-white' : 'bg-stone-800 text-white'
             )}
           >
             {i + 1}
           </span>
-          <span className="pt-0.5 text-sm leading-relaxed text-slate-700">{item}</span>
+          <span className="pt-0.5 text-sm leading-relaxed text-stone-700">{item}</span>
         </li>
       ))}
     </ol>
@@ -117,10 +117,10 @@ export function GuideDetail({ guide: sourceGuide, related: sourceRelated }: { gu
       <TopNavbar />
 
       <main className="mx-auto max-w-6xl space-y-6 px-4 py-8">
-        <nav aria-label={t('kb.breadcrumb')} className="flex items-center gap-1.5 text-xs text-slate-500">
+        <nav aria-label={t('kb.breadcrumb')} className="flex items-center gap-1.5 text-xs text-stone-500">
           <Link
             href="/knowledge"
-            className="inline-flex items-center gap-1 font-medium text-slate-600 hover:text-emerald-700"
+            className="inline-flex items-center gap-1 font-medium text-stone-600 hover:text-clay-700"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             {t('kb.breadcrumbRoot')}
@@ -128,17 +128,17 @@ export function GuideDetail({ guide: sourceGuide, related: sourceRelated }: { gu
           <span className="hidden sm:inline">/</span>
           <span className="hidden sm:inline">{group}</span>
           <span className="hidden sm:inline">/</span>
-          <span className="hidden truncate font-medium text-slate-800 sm:inline">{guide.title}</span>
+          <span className="hidden truncate font-medium text-stone-800 sm:inline">{guide.title}</span>
         </nav>
 
         {/* Hero summary with primary actions */}
         <section className="surface space-y-5 p-6 md:p-8">
           <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="outline" className="border-emerald-200 bg-emerald-50 font-semibold text-emerald-800">
+            <Badge variant="outline" className="border-clay-200 bg-clay-50 font-semibold text-clay-800">
               <Sprout className="mr-1.5 h-3.5 w-3.5" />
               {guide.hostCrop}
             </Badge>
-            <Badge variant="outline" className="border-border bg-muted text-slate-700">
+            <Badge variant="outline" className="border-border bg-muted text-stone-700">
               {group}
             </Badge>
             <Badge variant="outline" className={cn('font-semibold', RISK_STYLES[guide.severityRisk])}>
@@ -149,17 +149,17 @@ export function GuideDetail({ guide: sourceGuide, related: sourceRelated }: { gu
 
           <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
             <div className="space-y-2">
-              <h1 className="flex items-center gap-3 text-2xl font-bold tracking-tight text-slate-900 md:text-3xl">
+              <h1 className="flex items-center gap-3 text-2xl font-bold tracking-tight text-stone-900 md:text-3xl">
                 <span aria-hidden className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-muted text-3xl">
                   {cropEmoji(guide.hostCrop)}
                 </span>
                 {guide.title}
               </h1>
-              <p className="text-sm font-medium text-slate-500 italic">{guide.scientificName}</p>
-              <p className="max-w-3xl text-sm leading-relaxed text-slate-700 md:text-base">{guide.summary}</p>
+              <p className="text-sm font-medium text-stone-500 italic">{guide.scientificName}</p>
+              <p className="max-w-3xl text-sm leading-relaxed text-stone-700 md:text-base">{guide.summary}</p>
             </div>
             <div className="flex flex-wrap gap-2.5">
-              <Link href="/scan" className={cn(buttonVariants(), 'gap-2 bg-emerald-700 text-white hover:bg-emerald-800')}>
+              <Link href="/scan" className={cn(buttonVariants(), 'gap-2 bg-clay-700 text-white hover:bg-clay-800')}>
                 <ScanLine className="h-4 w-4" />
                 {t('kb.scanPlant')}
               </Link>
@@ -173,19 +173,19 @@ export function GuideDetail({ guide: sourceGuide, related: sourceRelated }: { gu
           {/* At-a-glance facts */}
           <dl className="grid gap-3 sm:grid-cols-3">
             <div className="rounded-lg border border-border/80 bg-background/60 p-3">
-              <dt className="flex items-center gap-1.5 text-[11px] font-semibold tracking-wide text-slate-500 uppercase">
+              <dt className="flex items-center gap-1.5 text-[11px] font-semibold tracking-wide text-stone-500 uppercase">
                 <Microscope className="h-3.5 w-3.5" /> {t('kb.pathogenType')}
               </dt>
-              <dd className="mt-1 text-sm font-semibold text-slate-900">
+              <dd className="mt-1 text-sm font-semibold text-stone-900">
                 <span aria-hidden className="mr-1">{PATHOGEN_EMOJI[guide.pathogenType]}</span>
                 {typeLabel(guide)}
               </dd>
             </div>
             <div className="rounded-lg border border-border/80 bg-background/60 p-3">
-              <dt className="flex items-center gap-1.5 text-[11px] font-semibold tracking-wide text-slate-500 uppercase">
+              <dt className="flex items-center gap-1.5 text-[11px] font-semibold tracking-wide text-stone-500 uppercase">
                 <Eye className="h-3.5 w-3.5" /> {t('kb.firstSign')}
               </dt>
-              <dd className="mt-1 line-clamp-2 text-sm font-medium text-slate-900">{guide.symptomsChecklist[0]}</dd>
+              <dd className="mt-1 line-clamp-2 text-sm font-medium text-stone-900">{guide.symptomsChecklist[0]}</dd>
             </div>
             <div className="rounded-lg border border-amber-200 bg-amber-50/70 p-3">
               <dt className="flex items-center gap-1.5 text-[11px] font-semibold tracking-wide text-amber-800 uppercase">
@@ -199,7 +199,7 @@ export function GuideDetail({ guide: sourceGuide, related: sourceRelated }: { gu
         <div className="grid gap-6 lg:grid-cols-[200px_1fr]">
           {/* Jump navigation: pills on mobile, sticky sidebar on desktop */}
           <nav aria-label={t('kb.onThisPage')} className="lg:sticky lg:top-20 lg:self-start">
-            <p className="mb-2 hidden text-[11px] font-semibold tracking-wide text-slate-500 uppercase lg:block">
+            <p className="mb-2 hidden text-[11px] font-semibold tracking-wide text-stone-500 uppercase lg:block">
               {t('kb.onThisPage')}
             </p>
             <ul className="flex gap-2 overflow-x-auto pb-1 lg:flex-col lg:gap-1 lg:overflow-visible">
@@ -207,9 +207,9 @@ export function GuideDetail({ guide: sourceGuide, related: sourceRelated }: { gu
                 <li key={id} className="shrink-0">
                   <a
                     href={`#${id}`}
-                    className="flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-emerald-300 hover:text-emerald-800 lg:rounded-lg lg:border-transparent lg:bg-transparent lg:text-sm lg:hover:bg-card"
+                    className="flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5 text-xs font-semibold text-stone-700 transition-colors hover:border-clay-300 hover:text-clay-800 lg:rounded-lg lg:border-transparent lg:bg-transparent lg:text-sm lg:hover:bg-card"
                   >
-                    <Icon className="h-4 w-4 text-emerald-600" />
+                    <Icon className="h-4 w-4 text-clay-600" />
                     {t(labelKey)}
                   </a>
                 </li>
@@ -217,7 +217,7 @@ export function GuideDetail({ guide: sourceGuide, related: sourceRelated }: { gu
             </ul>
             <Link
               href="/knowledge"
-              className="mt-4 hidden items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-emerald-700 lg:inline-flex"
+              className="mt-4 hidden items-center gap-1.5 text-xs font-semibold text-stone-500 hover:text-clay-700 lg:inline-flex"
             >
               <ArrowLeft className="h-3.5 w-3.5" /> {t('kb.allGuides')}
             </Link>
@@ -235,9 +235,9 @@ export function GuideDetail({ guide: sourceGuide, related: sourceRelated }: { gu
                 {guide.symptomsChecklist.map((symptom) => (
                   <li
                     key={symptom}
-                    className="flex items-start gap-2.5 rounded-lg border border-border/80 bg-background/60 p-3 text-sm text-slate-700"
+                    className="flex items-start gap-2.5 rounded-lg border border-border/80 bg-background/60 p-3 text-sm text-stone-700"
                   >
-                    <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-emerald-500" />
+                    <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-clay-500" />
                     {symptom}
                   </li>
                 ))}
@@ -253,42 +253,42 @@ export function GuideDetail({ guide: sourceGuide, related: sourceRelated }: { gu
             >
               <div className="space-y-5">
                 <div className="space-y-2.5">
-                  <h3 className="flex items-center gap-2 text-sm font-semibold text-slate-900">
-                    <Leaf className="h-4 w-4 text-emerald-600" />
+                  <h3 className="flex items-center gap-2 text-sm font-semibold text-stone-900">
+                    <Leaf className="h-4 w-4 text-clay-600" />
                     {t('kb.bioControls')}
                   </h3>
                   <StepList items={guide.biologicalControls} />
                 </div>
 
                 <div className="space-y-2.5">
-                  <h3 className="flex items-center gap-2 text-sm font-semibold text-slate-900">
-                    <FlaskConical className="h-4 w-4 text-emerald-600" />
+                  <h3 className="flex items-center gap-2 text-sm font-semibold text-stone-900">
+                    <FlaskConical className="h-4 w-4 text-clay-600" />
                     {t('kb.chemRotation')}
                   </h3>
                   <div className="grid gap-3 md:grid-cols-2">
                     {guide.chemicalProtocols.map((chem, i) => (
                       <div key={chem.activeIngredient} className="rounded-lg border border-border/80 bg-background/60 p-4">
                         <div className="flex items-start justify-between gap-3">
-                          <p className="text-sm font-semibold text-slate-900">
-                            <span className="mr-1.5 text-slate-400 tabular-nums">{i + 1}.</span>
+                          <p className="text-sm font-semibold text-stone-900">
+                            <span className="mr-1.5 text-stone-400 tabular-nums">{i + 1}.</span>
                             {chem.activeIngredient}
                           </p>
-                          <span className="inline-flex shrink-0 items-center gap-1 rounded-md bg-muted px-2 py-0.5 text-[11px] font-medium text-slate-600">
+                          <span className="inline-flex shrink-0 items-center gap-1 rounded-md bg-muted px-2 py-0.5 text-[11px] font-medium text-stone-600">
                             <Clock className="h-3 w-3" />
                             {t('kb.phi', { value: chem.phiDays })}
                           </span>
                         </div>
                         <Badge
                           variant="outline"
-                          className="mt-2 border-emerald-200 bg-emerald-50 text-[11px] text-emerald-800"
+                          className="mt-2 border-clay-200 bg-clay-50 text-[11px] text-clay-800"
                         >
                           {chem.fracIracGroup}
                         </Badge>
-                        <p className="mt-2 text-sm leading-relaxed text-slate-600">{chem.notes}</p>
+                        <p className="mt-2 text-sm leading-relaxed text-stone-600">{chem.notes}</p>
                       </div>
                     ))}
                   </div>
-                  <p className="flex items-start gap-2 text-xs text-slate-500">
+                  <p className="flex items-start gap-2 text-xs text-stone-500">
                     <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" />
                     {t('kb.phiNote')}
                   </p>
@@ -303,19 +303,19 @@ export function GuideDetail({ guide: sourceGuide, related: sourceRelated }: { gu
               subtitle={t('kb.preventionSub')}
               count={guide.culturalPractices.length}
             >
-              <StepList items={guide.culturalPractices} tone="slate" />
+              <StepList items={guide.culturalPractices} tone="neutral" />
             </GuideSection>
 
             {/* Bottom CTA */}
-            <div className="flex flex-col justify-between gap-4 rounded-xl border border-emerald-200 bg-emerald-50/60 p-5 sm:flex-row sm:items-center">
+            <div className="flex flex-col justify-between gap-4 rounded-xl border border-clay-200 bg-clay-50/60 p-5 sm:flex-row sm:items-center">
               <div>
-                <h2 className="text-base font-bold text-slate-900">{t('kb.suspect', { disease })}</h2>
-                <p className="text-sm text-slate-600">
+                <h2 className="text-base font-bold text-stone-900">{t('kb.suspect', { disease })}</h2>
+                <p className="text-sm text-stone-600">
                   {t('kb.suspectText')}
                 </p>
               </div>
               <div className="flex flex-wrap gap-2.5">
-                <Link href="/scan" className={cn(buttonVariants(), 'gap-2 bg-emerald-700 text-white hover:bg-emerald-800')}>
+                <Link href="/scan" className={cn(buttonVariants(), 'gap-2 bg-clay-700 text-white hover:bg-clay-800')}>
                   <ScanLine className="h-4 w-4" />
                   {t('kb.scanNow')}
                 </Link>
@@ -330,7 +330,7 @@ export function GuideDetail({ guide: sourceGuide, related: sourceRelated }: { gu
 
         {related.length > 0 && (
           <section className="space-y-3">
-            <h2 className="text-sm font-semibold text-slate-900">{t('kb.related')}</h2>
+            <h2 className="text-sm font-semibold text-stone-900">{t('kb.related')}</h2>
             <div className="grid gap-3 md:grid-cols-3">
               {related.map((g) => (
                 <Link
@@ -339,15 +339,15 @@ export function GuideDetail({ guide: sourceGuide, related: sourceRelated }: { gu
                   className="surface lift group flex items-center justify-between gap-3 p-4"
                 >
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-semibold text-slate-900 group-hover:text-emerald-700">
+                    <p className="truncate text-sm font-semibold text-stone-900 group-hover:text-clay-700">
                       <span aria-hidden className="mr-1.5">{cropEmoji(g.hostCrop)}</span>
                       {g.title}
                     </p>
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-stone-500">
                       {typeLabel(g)} · {t('kb.riskLower', { level: riskLabel(g) })}
                     </p>
                   </div>
-                  <ArrowRight className="h-4 w-4 shrink-0 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-emerald-600" />
+                  <ArrowRight className="h-4 w-4 shrink-0 text-stone-400 transition-transform group-hover:translate-x-0.5 group-hover:text-clay-600" />
                 </Link>
               ))}
             </div>

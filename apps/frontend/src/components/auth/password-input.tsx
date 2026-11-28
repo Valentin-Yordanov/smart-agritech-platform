@@ -29,7 +29,7 @@ export function PasswordInput({ className, disabled, ...props }: PasswordInputPr
         aria-pressed={visible}
         aria-controls={props.id}
         title={label}
-        className="absolute inset-y-0 right-0 flex w-9 items-center justify-center rounded-r-lg text-slate-500 transition-colors hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50"
+        className="absolute inset-y-0 right-0 flex w-9 items-center justify-center rounded-r-lg text-stone-500 transition-colors hover:text-stone-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50"
       >
         {visible ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
       </button>

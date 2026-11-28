@@ -47,7 +47,7 @@ function interpolate(template: string, vars?: Vars): string {
 
 // Page titles are static metadata, so the tab title is swapped to match the active language.
 const TITLE_PAIRS: ReadonlyArray<readonly [string, string]> = [
-  ['Smart AgriTech | AI Plant Pathology & Agronomy Platform', 'Smart AgriTech | ИИ диагностика на растения и агрономия'],
+  ['Cat(p) | AI Plant Pathology & Agronomy Platform', 'Кат(п) | ИИ диагностика на растения и агрономия'],
   [messages['kb.metaTitle'][0], messages['kb.metaTitle'][1]],
 ];
 

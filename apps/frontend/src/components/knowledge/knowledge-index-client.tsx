@@ -43,7 +43,7 @@ function Highlight({ text, query }: { text: string; query: string }) {
 function FilterRow({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="grid grid-cols-[3.25rem_minmax(0,1fr)] items-start gap-2">
-      <span className="pt-1 text-xs font-medium text-slate-500">{label}</span>
+      <span className="pt-1 text-xs font-medium text-stone-500">{label}</span>
       <div className="flex min-w-0 flex-wrap gap-1.5">{children}</div>
     </div>
   );
@@ -56,8 +56,8 @@ function Chip({ active, onClick, children }: { active: boolean; onClick: () => v
       aria-pressed={active}
       onClick={onClick}
       className={cn(
-        'press inline-flex items-center gap-1 rounded-md border px-2 py-1 text-xs leading-none font-medium whitespace-nowrap focus-visible:ring-2 focus-visible:ring-emerald-500/40 focus-visible:outline-none',
-        active ? 'border-slate-900 bg-slate-900 text-white' : 'border-border bg-card text-slate-600 hover:border-slate-400'
+        'press inline-flex items-center gap-1 rounded-md border px-2 py-1 text-xs leading-none font-medium whitespace-nowrap focus-visible:ring-2 focus-visible:ring-clay-500/40 focus-visible:outline-none',
+        active ? 'border-stone-900 bg-stone-900 text-white' : 'border-border bg-card text-stone-600 hover:border-stone-400'
       )}
     >
       {children}
@@ -144,7 +144,7 @@ export function KnowledgeIndexClient({ guides }: KnowledgeIndexClientProps) {
       <div className="surface z-10 space-y-3 p-3 sm:p-4 md:sticky md:top-16">
         <div className="flex flex-col gap-2.5 sm:flex-row">
           <div className="relative min-w-0 flex-1">
-            <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-stone-400" />
             <Input
               ref={inputRef}
               value={search}
@@ -160,12 +160,12 @@ export function KnowledgeIndexClient({ guides }: KnowledgeIndexClientProps) {
                 type="button"
                 onClick={() => setSearch('')}
                 aria-label={t('kb.clearSearch')}
-                className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded p-0.5 text-slate-400 hover:text-slate-700"
+                className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded p-0.5 text-stone-400 hover:text-stone-700"
               >
                 <X className="h-4 w-4" />
               </button>
             ) : (
-              <kbd className="pointer-events-none absolute top-1/2 right-2.5 hidden -translate-y-1/2 rounded border border-border bg-muted px-1.5 font-mono text-[10px] text-slate-500 sm:block">
+              <kbd className="pointer-events-none absolute top-1/2 right-2.5 hidden -translate-y-1/2 rounded border border-border bg-muted px-1.5 font-mono text-[10px] text-stone-500 sm:block">
                 /
               </kbd>
             )}
@@ -192,13 +192,13 @@ export function KnowledgeIndexClient({ guides }: KnowledgeIndexClientProps) {
               <SelectItem value={ALL_CROPS}>
                 <span aria-hidden>🌱</span>
                 {t('kb.allCrops')}
-                <span className="ml-auto text-xs text-slate-400 tabular-nums">{crops.reduce((n, [, c]) => n + c, 0)}</span>
+                <span className="ml-auto text-xs text-stone-400 tabular-nums">{crops.reduce((n, [, c]) => n + c, 0)}</span>
               </SelectItem>
               {crops.map(([crop, count]) => (
                 <SelectItem key={crop} value={crop}>
                   <span aria-hidden>{cropEmoji(crop)}</span>
                   {cropName(crop)}
-                  <span className="ml-auto text-xs text-slate-400 tabular-nums">{count}</span>
+                  <span className="ml-auto text-xs text-stone-400 tabular-nums">{count}</span>
                 </SelectItem>
               ))}
             </SelectContent>
@@ -218,12 +218,12 @@ export function KnowledgeIndexClient({ guides }: KnowledgeIndexClientProps) {
                   setSelectedCrop(null);
                 }}
                 className={cn(
-                  'inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:ring-emerald-500/40 focus-visible:outline-none',
-                  active ? 'bg-emerald-600 text-white' : 'bg-muted text-slate-700 hover:bg-emerald-50 hover:text-emerald-800'
+                  'inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:ring-clay-500/40 focus-visible:outline-none',
+                  active ? 'bg-clay-600 text-white' : 'bg-muted text-stone-700 hover:bg-clay-50 hover:text-clay-800'
                 )}
               >
                 {group === 'All' ? t('kb.all') : tr(`kb.group.${group}`, group)}
-                <span className={cn('tabular-nums', active ? 'text-emerald-100' : 'text-slate-400')}>
+                <span className={cn('tabular-nums', active ? 'text-clay-100' : 'text-stone-400')}>
                   {groupCounts[group] ?? 0}
                 </span>
               </button>
@@ -250,7 +250,7 @@ export function KnowledgeIndexClient({ guides }: KnowledgeIndexClientProps) {
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500" aria-live="polite">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-stone-500" aria-live="polite">
         <span>
           {t('kb.showing', { shown: filteredGuides.length, total: guides.length })}
           {selectedCrop && (
@@ -261,7 +261,7 @@ export function KnowledgeIndexClient({ guides }: KnowledgeIndexClientProps) {
           )}
         </span>
         {hasFilters && (
-          <button type="button" onClick={resetFilters} className="font-semibold text-emerald-700 hover:text-emerald-800">
+          <button type="button" onClick={resetFilters} className="font-semibold text-clay-700 hover:text-clay-800">
             {t('kb.clearFilters')}
           </button>
         )}
@@ -271,8 +271,8 @@ export function KnowledgeIndexClient({ guides }: KnowledgeIndexClientProps) {
       {filteredGuides.length === 0 ? (
         <Card className="py-12 text-center">
           <CardContent className="space-y-3">
-            <p className="text-base font-semibold text-slate-800">{t('kb.noMatch')}</p>
-            <p className="text-sm text-balance text-slate-500">
+            <p className="text-base font-semibold text-stone-800">{t('kb.noMatch')}</p>
+            <p className="text-sm text-balance text-stone-500">
               {t('kb.noMatchHint')}
             </p>
             <Button type="button" variant="outline" size="sm" onClick={resetFilters}>
@@ -288,10 +288,10 @@ export function KnowledgeIndexClient({ guides }: KnowledgeIndexClientProps) {
             <Link
               key={guide.slug}
               href={`/knowledge/${guide.slug}`}
-              className="group reveal block h-full min-w-0 rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/50"
+              className="group reveal block h-full min-w-0 rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-clay-500/50"
               style={{ '--stagger': i } as React.CSSProperties}
             >
-              <Card className="lift flex h-full min-w-0 flex-col group-hover:border-emerald-300">
+              <Card className="lift flex h-full min-w-0 flex-col group-hover:border-clay-300">
                 <CardHeader className="min-w-0 space-y-2">
                   <div className="flex min-w-0 items-center gap-2">
                     <span
@@ -303,7 +303,7 @@ export function KnowledgeIndexClient({ guides }: KnowledgeIndexClientProps) {
                     <div className="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-1.5">
                       <Badge
                         variant="outline"
-                        className="border-emerald-200 bg-emerald-50 text-[11px] font-semibold text-emerald-800"
+                        className="border-clay-200 bg-clay-50 text-[11px] font-semibold text-clay-800"
                       >
                         {guide.hostCrop}
                       </Badge>
@@ -315,7 +315,7 @@ export function KnowledgeIndexClient({ guides }: KnowledgeIndexClientProps) {
                             ? 'border-red-200 bg-red-50 text-red-700'
                             : guide.severityRisk === 'High'
                               ? 'border-amber-200 bg-amber-50 text-amber-800'
-                              : 'border-border bg-slate-100 text-slate-700'
+                              : 'border-border bg-stone-100 text-stone-700'
                         )}
                       >
                         <AlertTriangle className="mr-1 h-3 w-3" />
@@ -324,10 +324,10 @@ export function KnowledgeIndexClient({ guides }: KnowledgeIndexClientProps) {
                     </div>
                   </div>
 
-                  <CardTitle className="text-lg leading-snug break-words text-slate-900 transition-colors group-hover:text-emerald-700">
+                  <CardTitle className="text-lg leading-snug break-words text-stone-900 transition-colors group-hover:text-clay-700">
                     <Highlight text={guide.title} query={q} />
                   </CardTitle>
-                  <p className="text-xs font-medium break-words text-slate-500">
+                  <p className="text-xs font-medium break-words text-stone-500">
                     <span className="italic">
                       <Highlight text={guide.scientificName} query={q} />
                     </span>{' '}
@@ -339,11 +339,11 @@ export function KnowledgeIndexClient({ guides }: KnowledgeIndexClientProps) {
                 </CardHeader>
 
                 <CardContent className="min-w-0 flex-1 space-y-3">
-                  <CardDescription className="line-clamp-3 text-sm leading-relaxed break-words text-slate-600">
+                  <CardDescription className="line-clamp-3 text-sm leading-relaxed break-words text-stone-600">
                     <Highlight text={guide.summary} query={q} />
                   </CardDescription>
-                  <div className="flex min-w-0 items-start gap-2 rounded-lg bg-muted/60 p-2.5 text-xs leading-relaxed text-slate-700">
-                    <Eye className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600" />
+                  <div className="flex min-w-0 items-start gap-2 rounded-lg bg-muted/60 p-2.5 text-xs leading-relaxed text-stone-700">
+                    <Eye className="mt-0.5 h-3.5 w-3.5 shrink-0 text-clay-600" />
                     <span className="min-w-0 break-words">
                       <span className="font-semibold">{t('kb.lookFor')} </span>
                       <Highlight text={guide.symptomsChecklist[0] ?? ''} query={q} />
@@ -351,8 +351,8 @@ export function KnowledgeIndexClient({ guides }: KnowledgeIndexClientProps) {
                   </div>
                 </CardContent>
 
-                <CardFooter className="flex-wrap justify-between gap-2 border-t border-border/80 pt-3 text-xs font-semibold text-emerald-700">
-                  <span className="font-medium text-slate-500">
+                <CardFooter className="flex-wrap justify-between gap-2 border-t border-border/80 pt-3 text-xs font-semibold text-clay-700">
+                  <span className="font-medium text-stone-500">
                     {tr(`kb.group.${getCropGroup(sourceGuide)}`, getCropGroup(sourceGuide))}
                   </span>
                   <span className="inline-flex items-center gap-1.5 transition-transform group-hover:translate-x-0.5">
@@ -375,12 +375,12 @@ export function KnowledgeHeader() {
 
   return (
     <div className="rounded-xl border border-border bg-card p-6">
-      <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 uppercase">
+      <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-clay-700 uppercase">
         <BookOpen className="h-3.5 w-3.5" />
         {t('kb.eyebrow')}
       </div>
-      <h1 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 md:text-3xl">{t('kb.title')}</h1>
-      <p className="mt-1.5 max-w-2xl text-sm text-slate-600">{t('kb.intro')}</p>
+      <h1 className="mt-2 text-2xl font-bold tracking-tight text-stone-900 md:text-3xl">{t('kb.title')}</h1>
+      <p className="mt-1.5 max-w-2xl text-sm text-stone-600">{t('kb.intro')}</p>
     </div>
   );
 }

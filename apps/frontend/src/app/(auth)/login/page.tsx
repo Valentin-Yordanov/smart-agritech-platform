@@ -3,13 +3,14 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Sprout, Loader2, ArrowLeft } from 'lucide-react';
+import { Loader2, ArrowLeft } from 'lucide-react';
 import { toast } from 'sonner';
 import { cn } from 'cn';
 import { useAuth } from '@/context/auth-context';
 import { ApiError } from '@/lib/api';
 import { safeCallbackUrl } from '@/lib/safe-redirect';
 import { useI18n } from '@/i18n/language-provider';
+import { BrandLogo } from '@/components/layout/brand-logo';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -64,7 +65,7 @@ export default function LoginPage() {
           href="/"
           className={cn(
             buttonVariants({ variant: 'ghost', size: 'sm' }),
-            'gap-1.5 text-slate-600 hover:text-slate-900'
+            'gap-1.5 text-stone-600 hover:text-stone-900'
           )}
         >
           <ArrowLeft className="h-4 w-4" />
@@ -73,10 +74,8 @@ export default function LoginPage() {
 
         <Card>
           <CardHeader className="space-y-2 text-center">
-            <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-lg border border-emerald-200 bg-emerald-50 text-emerald-700">
-              <Sprout className="h-5 w-5" />
-            </div>
-            <CardTitle className="text-xl font-bold text-slate-900">
+            <BrandLogo size={56} priority className="mx-auto rounded-xl" />
+            <CardTitle className="text-xl font-bold text-stone-900">
               {t('auth.login.title')}
             </CardTitle>
             <CardDescription>
@@ -92,7 +91,7 @@ export default function LoginPage() {
                   id="email"
                   type="email"
                   autoComplete="email"
-                  placeholder="valentin@agritech.local"
+                  placeholder="valentin@gmail.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   disabled={submitting}
@@ -115,17 +114,17 @@ export default function LoginPage() {
             <CardFooter className="flex flex-col space-y-4">
               <Button
                 type="submit"
-                className="w-full bg-emerald-700 text-white hover:bg-emerald-800"
+                className="w-full bg-clay-700 text-white hover:bg-clay-800"
                 disabled={submitting}
               >
                 {submitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                 {submitting ? t('auth.login.submitting') : t('auth.login.submit')}
               </Button>
-              <p className="text-center text-sm text-slate-600">
+              <p className="text-center text-sm text-stone-600">
                 {t('auth.login.noAccount')}{' '}
                 <Link
                   href="/register"
-                  className="font-semibold text-emerald-700 hover:underline"
+                  className="font-semibold text-clay-700 hover:underline"
                 >
                   {t('auth.login.createOne')}
                 </Link>

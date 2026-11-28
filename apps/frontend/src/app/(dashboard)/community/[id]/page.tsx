@@ -177,7 +177,7 @@ function CommunityThreadDetailContent() {
         </Link>
         <Card className="py-12 text-center">
           <CardContent>
-            <p className="text-base font-semibold text-slate-800">
+            <p className="text-base font-semibold text-stone-800">
               {t('thread.notFound')}
             </p>
           </CardContent>
@@ -197,7 +197,7 @@ function CommunityThreadDetailContent() {
           href="/community"
           className={cn(
             buttonVariants({ variant: 'ghost', size: 'sm' }),
-            'gap-2 text-slate-600'
+            'gap-2 text-stone-600'
           )}
         >
           <ArrowLeft className="h-4 w-4" />
@@ -227,8 +227,8 @@ function CommunityThreadDetailContent() {
         <CardHeader className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <UserCircle2 className="h-5 w-5 text-slate-400" />
-              <span className="text-sm font-semibold text-slate-900">
+              <UserCircle2 className="h-5 w-5 text-stone-400" />
+              <span className="text-sm font-semibold text-stone-900">
                 {post.author.fullName}
               </span>
               <Badge
@@ -236,30 +236,30 @@ function CommunityThreadDetailContent() {
                 className={cn(
                   'text-[11px] font-semibold',
                   post.author.role !== 'USER'
-                    ? 'border-emerald-300 bg-emerald-50 text-emerald-800'
-                    : 'border-border bg-slate-100 text-slate-700'
+                    ? 'border-clay-300 bg-clay-50 text-clay-800'
+                    : 'border-border bg-stone-100 text-stone-700'
                 )}
               >
                 {tr(`role.${post.author.role}`, post.author.role)}
               </Badge>
             </div>
-            <span className="text-xs text-slate-500">
+            <span className="text-xs text-stone-500">
               {new Date(post.createdAt).toLocaleString(dateLocale)}
             </span>
           </div>
 
-          <CardTitle className="text-2xl font-bold text-slate-900">
+          <CardTitle className="text-2xl font-bold text-stone-900">
             {post.title}
           </CardTitle>
         </CardHeader>
 
         <CardContent className="space-y-5">
-          <p className="whitespace-pre-wrap text-sm leading-relaxed text-slate-700">
+          <p className="whitespace-pre-wrap text-sm leading-relaxed text-stone-700">
             {post.content}
           </p>
 
           {post.imageUrl && (
-            <div className="overflow-hidden rounded-xl border border-border bg-slate-950">
+            <div className="overflow-hidden rounded-xl border border-border bg-stone-950">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={post.imageUrl}
@@ -273,8 +273,8 @@ function CommunityThreadDetailContent() {
 
       {/* Comments Section */}
       <div className="space-y-4">
-        <h2 className="flex items-center gap-2 text-lg font-bold text-slate-900">
-          <MessageSquare className="h-5 w-5 text-emerald-600" />
+        <h2 className="flex items-center gap-2 text-lg font-bold text-stone-900">
+          <MessageSquare className="h-5 w-5 text-clay-600" />
           {t('thread.replies', { count: comments.length })}
         </h2>
 
@@ -297,7 +297,7 @@ function CommunityThreadDetailContent() {
               <Button
                 type="submit"
                 disabled={!commentText.trim() || submitting}
-                className="bg-emerald-600 hover:bg-emerald-700"
+                className="bg-clay-600 hover:bg-clay-700"
               >
                 {submitting ? (
                   <Loader2 className="mr-2 h-4 w-4 animate-spin" />
@@ -309,10 +309,10 @@ function CommunityThreadDetailContent() {
             </div>
           </form>
         ) : (
-          <Card className="bg-muted/60 p-4 text-center text-sm text-slate-600">
+          <Card className="bg-muted/60 p-4 text-center text-sm text-stone-600">
             <Link
               href="/login"
-              className="font-semibold text-emerald-700 hover:underline"
+              className="font-semibold text-clay-700 hover:underline"
             >
               {t('thread.signInPrefix')}
             </Link>{' '}
@@ -322,7 +322,7 @@ function CommunityThreadDetailContent() {
 
         {/* Comment List */}
         {comments.length === 0 ? (
-          <p className="py-6 text-center text-sm text-slate-500">
+          <p className="py-6 text-center text-sm text-stone-500">
             {t('thread.noReplies')}
           </p>
         ) : (
@@ -334,7 +334,7 @@ function CommunityThreadDetailContent() {
                   <CardContent className="space-y-2 pt-4">
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
-                        <span className="text-sm font-semibold text-slate-900">
+                        <span className="text-sm font-semibold text-stone-900">
                           {comment.author.fullName}
                         </span>
                         <Badge
@@ -342,13 +342,13 @@ function CommunityThreadDetailContent() {
                           className={cn(
                             'text-[10px] font-semibold',
                             comment.author.role !== 'USER'
-                              ? 'border-emerald-300 bg-emerald-50 text-emerald-800'
-                              : 'border-border bg-slate-100 text-slate-700'
+                              ? 'border-clay-300 bg-clay-50 text-clay-800'
+                              : 'border-border bg-stone-100 text-stone-700'
                           )}
                         >
                           {tr(`role.${comment.author.role}`, comment.author.role)}
                         </Badge>
-                        <span className="text-xs text-slate-400">
+                        <span className="text-xs text-stone-400">
                           {new Date(comment.createdAt).toLocaleString(dateLocale)}
                         </span>
                       </div>
@@ -361,7 +361,7 @@ function CommunityThreadDetailContent() {
                           onClick={() => handleDeleteComment(comment.id)}
                           disabled={deletingCommentId === comment.id}
                           title={t('thread.deleteComment')}
-                          className="text-slate-400 hover:bg-red-50 hover:text-red-600"
+                          className="text-stone-400 hover:bg-red-50 hover:text-red-600"
                         >
                           {deletingCommentId === comment.id ? (
                             <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -372,7 +372,7 @@ function CommunityThreadDetailContent() {
                       )}
                     </div>
 
-                    <p className="whitespace-pre-wrap text-sm leading-relaxed text-slate-700">
+                    <p className="whitespace-pre-wrap text-sm leading-relaxed text-stone-700">
                       {comment.content}
                     </p>
                   </CardContent>

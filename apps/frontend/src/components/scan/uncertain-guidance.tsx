@@ -19,8 +19,8 @@ export function UncertainGuidance({ onRetake, onReset }: { onRetake: () => void;
     <div className="space-y-4">
       <div>
         <p className="text-xs font-semibold tracking-wider text-amber-700 uppercase">{t('uncertain.eyebrow')}</p>
-        <h2 className="mt-1 text-lg font-bold text-slate-900">{t('uncertain.title')}</h2>
-        <p className="mt-1 text-sm text-slate-600">
+        <h2 className="mt-1 text-lg font-bold text-stone-900">{t('uncertain.title')}</h2>
+        <p className="mt-1 text-sm text-stone-600">
           {t('uncertain.text')}
         </p>
       </div>
@@ -32,15 +32,15 @@ export function UncertainGuidance({ onRetake, onReset }: { onRetake: () => void;
               <Icon className="h-3.5 w-3.5" />
             </span>
             <span>
-              <span className="block text-sm font-semibold text-slate-900">{t(titleKey)}</span>
-              <span className="block text-xs text-slate-600">{t(textKey)}</span>
+              <span className="block text-sm font-semibold text-stone-900">{t(titleKey)}</span>
+              <span className="block text-xs text-stone-600">{t(textKey)}</span>
             </span>
           </li>
         ))}
       </ul>
 
       <div className="flex flex-col gap-2 sm:flex-row">
-        <Button type="button" onClick={onRetake} className="flex-1 bg-emerald-600 hover:bg-emerald-700">
+        <Button type="button" onClick={onRetake} className="flex-1 bg-clay-600 hover:bg-clay-700">
           <Camera className="mr-2 h-4 w-4" />
           {t('uncertain.retake')}
         </Button>

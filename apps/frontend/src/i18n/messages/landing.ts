@@ -4,8 +4,8 @@ export const landing = defineMessages({
   'landing.badge': ['Model release {version} · {crops} crops', 'Версия на модела {version} · {crops} култури'],
   'landing.heroTitle': ['Diagnose crop disease from a single photo', 'Диагностицирайте болест по културите от една снимка'],
   'landing.heroText': [
-    'Point a phone at a leaf, fruit or ear. Smart AgriTech finds it, names the condition, refuses to guess when unsure, and links you to treatment advice and regional outbreak alerts.',
-    'Насочете телефона към лист, плод или клас. Smart AgriTech го намира, определя състоянието, не налучква, когато не е сигурен, и ви насочва към съвети за третиране и регионални предупреждения за огнища.',
+    'Point a phone at a leaf, fruit or ear. Cat(p) finds it, names the condition, refuses to guess when unsure, and links you to treatment advice and regional outbreak alerts.',
+    'Насочете телефона към лист, плод или клас. Кат(п) го намира, определя състоянието, не налучква, когато не е сигурен, и ви насочва към съвети за третиране и регионални предупреждения за огнища.',
   ],
   'landing.goDashboard': ['Go to Dashboard', 'Към таблото'],
   'landing.launchScanner': ['Launch AI Scanner', 'Стартирай ИИ скенера'],

@@ -213,11 +213,11 @@ export default function CommunityFeedPage() {
       {/* Header */}
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="flex items-center gap-2 text-2xl font-bold tracking-tight text-slate-900">
-            <Users className="h-6 w-6 text-emerald-600" />
+          <h1 className="flex items-center gap-2 text-2xl font-bold tracking-tight text-stone-900">
+            <Users className="h-6 w-6 text-clay-600" />
             {t('com.title')}
           </h1>
-          <p className="text-sm text-slate-600">
+          <p className="text-sm text-stone-600">
             {t('com.subtitle', { total })}
           </p>
         </div>
@@ -231,7 +231,7 @@ export default function CommunityFeedPage() {
             }
             setDialogOpen(true);
           }}
-          className="bg-emerald-600 hover:bg-emerald-700"
+          className="bg-clay-600 hover:bg-clay-700"
         >
           <Plus className="mr-2 h-4 w-4" />
           {t('com.newDiscussion')}
@@ -240,7 +240,7 @@ export default function CommunityFeedPage() {
 
       {/* Search Bar */}
       <div className="relative">
-        <Search className="absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400" />
+        <Search className="absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-stone-400" />
         <Input
           value={searchInput}
           onChange={(e) => setSearchInput(e.target.value)}
@@ -260,10 +260,10 @@ export default function CommunityFeedPage() {
         <Card className="py-12 text-center">
           <CardContent className="space-y-4">
             <div className="space-y-1">
-              <p className="text-base font-semibold text-slate-800">
+              <p className="text-base font-semibold text-stone-800">
                 {t('com.noneFound')}
               </p>
-              <p className="text-sm text-slate-500">
+              <p className="text-sm text-stone-500">
                 {debouncedSearch
                   ? t('com.noMatch', { query: debouncedSearch })
                   : t('com.beFirst')}
@@ -289,7 +289,7 @@ export default function CommunityFeedPage() {
                   }
                   setDialogOpen(true);
                 }}
-                className="bg-emerald-700 text-white hover:bg-emerald-800"
+                className="bg-clay-700 text-white hover:bg-clay-800"
               >
                 <Plus className="mr-2 h-4 w-4" />
                 {t('com.startFirst')}
@@ -306,13 +306,13 @@ export default function CommunityFeedPage() {
               // The title link stretches over the whole card, so the delete button can sit beside it without nesting
               <Card
                 key={post.id}
-                className="lift reveal relative focus-within:border-emerald-300 hover:border-emerald-300"
+                className="lift reveal relative focus-within:border-clay-300 hover:border-clay-300"
                 style={{ '--stagger': index } as React.CSSProperties}
               >
                 <CardHeader className="pb-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
-                      <span className="text-sm font-semibold text-slate-900">
+                      <span className="text-sm font-semibold text-stone-900">
                         {post.author.fullName}
                       </span>
                       <Badge
@@ -320,14 +320,14 @@ export default function CommunityFeedPage() {
                         className={cn(
                           'text-[11px] font-semibold',
                           isSpecialist
-                            ? 'border-emerald-300 bg-emerald-50 text-emerald-800'
-                            : 'border-border bg-slate-100 text-slate-700'
+                            ? 'border-clay-300 bg-clay-50 text-clay-800'
+                            : 'border-border bg-stone-100 text-stone-700'
                         )}
                       >
                         {tr(`role.${post.author.role}`, post.author.role)}
                       </Badge>
                     </div>
-                    <span className="text-xs text-slate-500">
+                    <span className="text-xs text-stone-500">
                       {new Date(post.createdAt).toLocaleDateString(dateLocale, {
                         month: 'short',
                         day: 'numeric',
@@ -335,7 +335,7 @@ export default function CommunityFeedPage() {
                       })}
                     </span>
                   </div>
-                  <CardTitle className="pt-1 text-lg text-slate-900">
+                  <CardTitle className="pt-1 text-lg text-stone-900">
                     <Link
                       href={`/community/${post.id}`}
                       className="outline-none after:absolute after:inset-0 after:rounded-xl after:content-['']"
@@ -346,12 +346,12 @@ export default function CommunityFeedPage() {
                 </CardHeader>
 
                 <CardContent className="space-y-3 pb-3">
-                  <CardDescription className="line-clamp-3 text-sm leading-relaxed text-slate-600">
+                  <CardDescription className="line-clamp-3 text-sm leading-relaxed text-stone-600">
                     {post.content}
                   </CardDescription>
 
                   {post.imageUrl && (
-                    <div className="overflow-hidden rounded-lg border border-border bg-slate-100">
+                    <div className="overflow-hidden rounded-lg border border-border bg-stone-100">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={post.imageUrl}
@@ -362,9 +362,9 @@ export default function CommunityFeedPage() {
                   )}
                 </CardContent>
 
-                <CardFooter className="justify-between border-t border-slate-100 pt-3 text-xs font-medium text-slate-500">
+                <CardFooter className="justify-between border-t border-stone-100 pt-3 text-xs font-medium text-stone-500">
                   <div className="flex items-center gap-1.5">
-                    <MessageSquare className="h-3.5 w-3.5 text-emerald-600" />
+                    <MessageSquare className="h-3.5 w-3.5 text-clay-600" />
                     <span>
                       {(post._count?.comments ?? 0) === 1
                         ? t('com.commentOne', { count: 1 })
@@ -380,7 +380,7 @@ export default function CommunityFeedPage() {
                       size="sm"
                       onClick={() => void handleDeletePost(post)}
                       disabled={deletingPostId === post.id}
-                      className="relative z-10 h-7 text-slate-500 hover:bg-red-50 hover:text-red-600"
+                      className="relative z-10 h-7 text-stone-500 hover:bg-red-50 hover:text-red-600"
                     >
                       {deletingPostId === post.id ? (
                         <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" />
@@ -400,7 +400,7 @@ export default function CommunityFeedPage() {
       {/* Pagination Controls */}
       {totalPages > 1 && (
         <div className="flex items-center justify-between border-t border-border pt-4">
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-stone-500">
             {t('com.page', { page, total: totalPages })}
           </p>
           <div className="flex items-center gap-2">
@@ -467,9 +467,9 @@ export default function CommunityFeedPage() {
               <div className="flex items-center gap-3">
                 <label
                   htmlFor="post-image"
-                  className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-border bg-muted/60 px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-100"
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-border bg-muted/60 px-3 py-2 text-xs font-medium text-stone-700 hover:bg-stone-100"
                 >
-                  <ImagePlus className="h-4 w-4 text-emerald-600" />
+                  <ImagePlus className="h-4 w-4 text-clay-600" />
                   {imageFile ? imageFile.name : t('com.attachPhoto')}
                 </label>
                 <input
@@ -518,7 +518,7 @@ export default function CommunityFeedPage() {
               <Button
                 type="submit"
                 disabled={submitting}
-                className="bg-emerald-600 hover:bg-emerald-700"
+                className="bg-clay-600 hover:bg-clay-700"
               >
                 {submitting && (
                   <Loader2 className="mr-2 h-4 w-4 animate-spin" />

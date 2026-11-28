@@ -72,19 +72,19 @@ export function PipelineWalkthrough() {
 
   return (
     <div className="surface grid overflow-hidden lg:grid-cols-[1.1fr_1fr]">
-      <div className="relative aspect-[4/3] overflow-hidden bg-slate-900">
+      <div className="relative aspect-[4/3] overflow-hidden bg-stone-900">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={RUN.image} alt={t('pipeline.sampleAlt')} className="h-full w-full object-cover" />
 
         {step === 0 && (
           <div className="pointer-events-none absolute inset-0 overflow-hidden">
-            <div className="animate-scan-sweep h-1/3 w-full bg-gradient-to-b from-transparent via-emerald-300/40 to-transparent" />
+            <div className="animate-scan-sweep h-1/3 w-full bg-gradient-to-b from-transparent via-clay-300/40 to-transparent" />
           </div>
         )}
 
         {step >= 1 && (
-          <div className="animate-in fade-in zoom-in-95 absolute inset-2 rounded-md border-2 border-emerald-400 duration-300">
-            <span className="absolute -top-px -left-px rounded-br-md bg-emerald-500 px-2 py-0.5 text-[11px] font-semibold text-white">
+          <div className="animate-in fade-in zoom-in-95 absolute inset-2 rounded-md border-2 border-clay-400 duration-300">
+            <span className="absolute -top-px -left-px rounded-br-md bg-clay-500 px-2 py-0.5 text-[11px] font-semibold text-white">
               {part(RUN.detection.label)} {(RUN.detection.confidence * 100).toFixed(0)}%
             </span>
           </div>
@@ -94,25 +94,25 @@ export function PipelineWalkthrough() {
           <div className="animate-in fade-in slide-in-from-bottom-2 absolute right-4 bottom-4 left-4 rounded-lg bg-white/95 p-3 shadow-lg backdrop-blur duration-300">
             <div className="flex items-center justify-between gap-3">
               <div>
-                <p className="text-[10px] font-semibold tracking-wider text-slate-500 uppercase">{t('pipeline.diagnosis')}</p>
-                <p className="text-sm font-bold text-slate-900">
+                <p className="text-[10px] font-semibold tracking-wider text-stone-500 uppercase">{t('pipeline.diagnosis')}</p>
+                <p className="text-sm font-bold text-stone-900">
                   {crop(RUN.classification.species)} · {condition(RUN.classification.disease)}
                 </p>
               </div>
-              <span className="text-lg font-bold text-emerald-700 tabular-nums">
+              <span className="text-lg font-bold text-clay-700 tabular-nums">
                 {(RUN.classification.confidence * 100).toFixed(1)}%
               </span>
             </div>
             {step >= 3 && (
               <div className="animate-in fade-in mt-2.5 duration-300">
-                <div className="relative h-2 rounded-full bg-slate-200">
+                <div className="relative h-2 rounded-full bg-stone-200">
                   <div
-                    className="h-full w-full origin-left rounded-full bg-emerald-500 transition-[scale] duration-700 ease-out"
+                    className="h-full w-full origin-left rounded-full bg-clay-500 transition-[scale] duration-700 ease-out"
                     style={{ scale: `${RUN.classification.confidence} 1` }}
                   />
-                  <div className="absolute -top-1 h-4 w-0.5 bg-slate-900" style={{ left: `${THRESHOLD_PCT}%` }} />
+                  <div className="absolute -top-1 h-4 w-0.5 bg-stone-900" style={{ left: `${THRESHOLD_PCT}%` }} />
                 </div>
-                <p className="mt-1 text-[11px] text-slate-600">
+                <p className="mt-1 text-[11px] text-stone-600">
                   {t('pipeline.passes', { percent: THRESHOLD_PCT, ms: RUN.totalMs })}
                 </p>
               </div>
@@ -134,26 +134,26 @@ export function PipelineWalkthrough() {
                   aria-current={active ? 'step' : undefined}
                   className={cn(
                     'flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left transition-colors',
-                    active ? 'bg-emerald-50' : 'hover:bg-muted'
+                    active ? 'bg-clay-50' : 'hover:bg-muted'
                   )}
                 >
                   <span
                     className={cn(
                       'flex h-8 w-8 shrink-0 items-center justify-center rounded-full border text-xs font-bold transition-colors',
                       active
-                        ? 'border-emerald-600 bg-emerald-600 text-white'
+                        ? 'border-clay-600 bg-clay-600 text-white'
                         : i < step
-                          ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
-                          : 'border-border bg-card text-slate-400'
+                          ? 'border-clay-200 bg-clay-50 text-clay-700'
+                          : 'border-border bg-card text-stone-400'
                     )}
                   >
                     <Icon className="h-4 w-4" />
                   </span>
                   <span className="min-w-0">
-                    <span className={cn('block text-sm font-semibold', active ? 'text-emerald-900' : 'text-slate-800')}>
+                    <span className={cn('block text-sm font-semibold', active ? 'text-clay-900' : 'text-stone-800')}>
                       {i + 1}. {t(s.titleKey)}
                     </span>
-                    <span className="block truncate text-xs text-slate-500">{textFor(s.summaryKey)}</span>
+                    <span className="block truncate text-xs text-stone-500">{textFor(s.summaryKey)}</span>
                   </span>
                 </button>
               </li>
@@ -161,7 +161,7 @@ export function PipelineWalkthrough() {
           })}
         </ol>
 
-        <p key={step} className="animate-in fade-in mt-4 min-h-16 text-sm leading-relaxed text-slate-600 duration-300">
+        <p key={step} className="animate-in fade-in mt-4 min-h-16 text-sm leading-relaxed text-stone-600 duration-300">
           {textFor(current.detailKey)}
         </p>
 
@@ -177,11 +177,11 @@ export function PipelineWalkthrough() {
               <ChevronRight className="h-4 w-4" />
             </IconButton>
           </div>
-          <Link href="/scan" className="text-xs font-semibold text-emerald-700 hover:text-emerald-800">
+          <Link href="/scan" className="text-xs font-semibold text-clay-700 hover:text-clay-800">
             {t('pipeline.trySample')}
           </Link>
         </div>
-        <p className="mt-3 text-[11px] text-slate-400">
+        <p className="mt-3 text-[11px] text-stone-400">
           {t('pipeline.footnote')}
         </p>
       </div>
@@ -195,7 +195,7 @@ function IconButton({ label, onClick, children }: { label: string; onClick: () =
       type="button"
       onClick={onClick}
       aria-label={label}
-      className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-border bg-card text-slate-700 transition-colors hover:border-emerald-300 hover:text-emerald-700"
+      className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-border bg-card text-stone-700 transition-colors hover:border-clay-300 hover:text-clay-700"
     >
       {children}
     </button>
