@@ -298,7 +298,7 @@ export function KnowledgeIndexClient({ guides }: KnowledgeIndexClientProps) {
                       aria-hidden
                       className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-muted text-2xl transition-transform group-hover:scale-110"
                     >
-                      {cropEmoji(guide.hostCrop)}
+                      {cropEmoji(sourceGuide.hostCrop)}
                     </span>
                     <div className="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-1.5">
                       <Badge

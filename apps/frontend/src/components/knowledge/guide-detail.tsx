@@ -151,7 +151,7 @@ export function GuideDetail({ guide: sourceGuide, related: sourceRelated }: { gu
             <div className="space-y-2">
               <h1 className="flex items-center gap-3 text-2xl font-bold tracking-tight text-stone-900 md:text-3xl">
                 <span aria-hidden className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-muted text-3xl">
-                  {cropEmoji(guide.hostCrop)}
+                  {cropEmoji(sourceGuide.hostCrop)}
                 </span>
                 {guide.title}
               </h1>
@@ -340,7 +340,7 @@ export function GuideDetail({ guide: sourceGuide, related: sourceRelated }: { gu
                 >
                   <div className="min-w-0">
                     <p className="truncate text-sm font-semibold text-stone-900 group-hover:text-clay-700">
-                      <span aria-hidden className="mr-1.5">{cropEmoji(g.hostCrop)}</span>
+                      <span aria-hidden className="mr-1.5">{cropEmoji(sourceRelated.find((s) => s.slug === g.slug)?.hostCrop ?? g.hostCrop)}</span>
                       {g.title}
                     </p>
                     <p className="text-xs text-stone-500">
