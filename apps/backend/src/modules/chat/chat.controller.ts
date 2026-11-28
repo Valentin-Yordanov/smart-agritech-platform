@@ -41,14 +41,21 @@ export class ChatController {
   @HttpCode(HttpStatus.CREATED)
   @ApiOperation({
     summary: 'Create a new agronomic advisory chat thread',
-    description: 'Initializes a dedicated consultation session with the RAG agronomic advisor.',
+    description:
+      'Initializes a dedicated consultation session with the RAG agronomic advisor.',
   })
   @ApiResponse({
     status: HttpStatus.CREATED,
     description: 'Chat thread created successfully.',
   })
-  @ApiResponse({ status: HttpStatus.UNAUTHORIZED, description: 'Authentication required.' })
-  @ApiResponse({ status: HttpStatus.BAD_REQUEST, description: 'Validation failed.' })
+  @ApiResponse({
+    status: HttpStatus.UNAUTHORIZED,
+    description: 'Authentication required.',
+  })
+  @ApiResponse({
+    status: HttpStatus.BAD_REQUEST,
+    description: 'Validation failed.',
+  })
   async createThread(
     @CurrentUser() user: AuthenticatedUser,
     @Body() dto: CreateThreadDto,
@@ -60,13 +67,17 @@ export class ChatController {
   @HttpCode(HttpStatus.OK)
   @ApiOperation({
     summary: 'List user advisory chat threads',
-    description: 'Retrieves all active consultation threads created by the authenticated producer.',
+    description:
+      'Retrieves all active consultation threads created by the authenticated producer.',
   })
   @ApiResponse({
     status: HttpStatus.OK,
     description: 'User threads retrieved successfully.',
   })
-  @ApiResponse({ status: HttpStatus.UNAUTHORIZED, description: 'Authentication required.' })
+  @ApiResponse({
+    status: HttpStatus.UNAUTHORIZED,
+    description: 'Authentication required.',
+  })
   async getUserThreads(
     @CurrentUser() user: AuthenticatedUser,
   ): Promise<ChatThreadSummary[]> {
@@ -77,15 +88,22 @@ export class ChatController {
   @HttpCode(HttpStatus.OK)
   @ApiOperation({
     summary: 'Get conversation history of a specific thread',
-    description: 'Fetches all messages exchanged between the farmer and the AI agronomist in chronological order.',
+    description:
+      'Fetches all messages exchanged between the farmer and the AI agronomist in chronological order.',
   })
   @ApiParam({ name: 'id', description: 'UUID of the chat thread' })
   @ApiResponse({
     status: HttpStatus.OK,
     description: 'Thread conversation history retrieved.',
   })
-  @ApiResponse({ status: HttpStatus.UNAUTHORIZED, description: 'Authentication required.' })
-  @ApiResponse({ status: HttpStatus.NOT_FOUND, description: 'Thread not found.' })
+  @ApiResponse({
+    status: HttpStatus.UNAUTHORIZED,
+    description: 'Authentication required.',
+  })
+  @ApiResponse({
+    status: HttpStatus.NOT_FOUND,
+    description: 'Thread not found.',
+  })
   async getThreadById(
     @Param('id', ParseUUIDPipe) id: string,
     @CurrentUser() user: AuthenticatedUser,
@@ -98,19 +116,27 @@ export class ChatController {
   @HttpCode(HttpStatus.OK)
   @ApiOperation({
     summary: 'Send inquiry to agronomic AI advisor (RAG)',
-    description: (
+    description:
       'Appends inquiry to thread, enriches with vision diagnosis context if provided, ' +
-      'queries ChromaDB for top-3 relevant guides, and returns Groq Llama-3.1-8b expert advisory.'
-    ),
+      'queries ChromaDB for top-3 relevant guides, and returns Groq Llama-3.1-8b expert advisory.',
   })
   @ApiParam({ name: 'id', description: 'UUID of the chat thread' })
   @ApiResponse({
     status: HttpStatus.OK,
     description: 'Agronomic response generated and persisted successfully.',
   })
-  @ApiResponse({ status: HttpStatus.UNAUTHORIZED, description: 'Authentication required.' })
-  @ApiResponse({ status: HttpStatus.NOT_FOUND, description: 'Thread not found.' })
-  @ApiResponse({ status: HttpStatus.BAD_GATEWAY, description: 'AI microservice unreachable or returned error.' })
+  @ApiResponse({
+    status: HttpStatus.UNAUTHORIZED,
+    description: 'Authentication required.',
+  })
+  @ApiResponse({
+    status: HttpStatus.NOT_FOUND,
+    description: 'Thread not found.',
+  })
+  @ApiResponse({
+    status: HttpStatus.BAD_GATEWAY,
+    description: 'AI microservice unreachable or returned error.',
+  })
   async sendMessage(
     @Param('id', ParseUUIDPipe) id: string,
     @CurrentUser() user: AuthenticatedUser,
@@ -123,15 +149,22 @@ export class ChatController {
   @HttpCode(HttpStatus.OK)
   @ApiOperation({
     summary: 'Delete advisory chat thread and messages',
-    description: 'Permanently removes a consultation thread and all associated messages.',
+    description:
+      'Permanently removes a consultation thread and all associated messages.',
   })
   @ApiParam({ name: 'id', description: 'UUID of the chat thread to remove' })
   @ApiResponse({
     status: HttpStatus.OK,
     description: 'Thread deleted successfully.',
   })
-  @ApiResponse({ status: HttpStatus.UNAUTHORIZED, description: 'Authentication required.' })
-  @ApiResponse({ status: HttpStatus.NOT_FOUND, description: 'Thread not found.' })
+  @ApiResponse({
+    status: HttpStatus.UNAUTHORIZED,
+    description: 'Authentication required.',
+  })
+  @ApiResponse({
+    status: HttpStatus.NOT_FOUND,
+    description: 'Thread not found.',
+  })
   async deleteThread(
     @Param('id', ParseUUIDPipe) id: string,
     @CurrentUser() user: AuthenticatedUser,

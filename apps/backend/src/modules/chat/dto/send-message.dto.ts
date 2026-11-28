@@ -7,12 +7,35 @@ import {
   IsNotEmpty,
   IsOptional,
   IsString,
+  IsNumber,
   IsUUID,
   Matches,
+  Max,
   MaxLength,
+  Min,
   ValidateNested,
 } from 'class-validator';
 import { CHAT_KEY_PATTERN } from '../../../common/security';
+
+export class OfflineScanContextDto {
+  @ApiProperty({ example: 'Tomato' })
+  @IsString()
+  @IsNotEmpty()
+  @MaxLength(120)
+  crop!: string;
+
+  @ApiProperty({ example: 'Early blight' })
+  @IsString()
+  @IsNotEmpty()
+  @MaxLength(160)
+  condition!: string;
+
+  @ApiProperty({ example: 0.91, minimum: 0, maximum: 1 })
+  @IsNumber()
+  @Min(0)
+  @Max(1)
+  confidence!: number;
+}
 
 export const MAX_CHAT_ATTACHMENTS = 4;
 export const MAX_CHAT_IMAGES = 3;
@@ -77,4 +100,14 @@ export class SendMessageDto {
   @IsOptional()
   @IsIn(['en', 'bg'])
   language?: 'en' | 'bg';
+
+  @ApiPropertyOptional({
+    type: OfflineScanContextDto,
+    description:
+      'Result of an offline on-device scan; ignored when diagnosisId is set',
+  })
+  @IsOptional()
+  @ValidateNested()
+  @Type(() => OfflineScanContextDto)
+  scanContext?: OfflineScanContextDto;
 }

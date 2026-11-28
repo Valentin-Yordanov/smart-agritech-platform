@@ -24,10 +24,7 @@ export const advisor = defineMessages({
   ],
   'advisor.sources': ['Sources:', 'Източници:'],
   'advisor.consulting': ['Consulting agronomic knowledge base...', 'Търсене в агрономическата база знания...'],
-  'advisor.placeholder': [
-    'Ask about organic treatments, fungicide rotation, or symptoms (Enter to send, Shift+Enter for newline)...',
-    'Питайте за органични третирания, ротация на фунгициди или симптоми (Enter за изпращане, Shift+Enter за нов ред)...',
-  ],
+  'advisor.placeholder': ['Ask the agronomist...', 'Попитайте агронома...'],
   'advisor.contextActive': [
     'Linked vision scan context active for targeted IPM guidance',
     'Свързаното сканиране е активно за по-прицелени съвети за интегрирана защита',

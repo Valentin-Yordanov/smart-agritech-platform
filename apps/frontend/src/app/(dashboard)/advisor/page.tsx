@@ -1,6 +1,6 @@
 'use client';
 
-import { Suspense, useEffect, useRef, useState } from 'react';
+import { Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -38,13 +38,22 @@ import { useI18n } from '@/i18n/language-provider';
 import type { MessageKey } from '@/i18n/messages';
 import { CHAT_ACCEPT } from '@/lib/upload';
 import {
+  clearScanHandoff,
+  handoffImageFile,
+  peekScanHandoff,
+} from '@/lib/scan-handoff';
+import {
   AttachmentChips,
   MessageAttachments,
   releasePreviews,
   useChatAttachments,
 } from '@/components/advisor/chat-attachments';
 
-const QUICK_PROMPT_KEYS: MessageKey[] = ['advisor.q1', 'advisor.q2', 'advisor.q3'];
+const QUICK_PROMPT_KEYS: MessageKey[] = [
+  'advisor.q1',
+  'advisor.q2',
+  'advisor.q3',
+];
 
 function dedupeById<T extends { id: string }>(items: T[]): T[] {
   return Array.from(new Map(items.map((item) => [item.id, item])).values());
@@ -53,6 +62,7 @@ function dedupeById<T extends { id: string }>(items: T[]): T[] {
 interface BackendDiagnosisResponse {
   id: string;
   imageUrl: string;
+  imageViewUrl?: string | null;
   speciesName?: string | null;
   species?: string | null;
   diseaseName?: string | null;
@@ -84,6 +94,12 @@ function AdvisorChatContent() {
   const [diagnosisContext, setDiagnosisContext] = useState<Diagnosis | null>(
     null
   );
+  const [scanImage, setScanImage] = useState<string | null>(null);
+  const [offlineScan, setOfflineScan] = useState<{
+    crop: string;
+    condition: string;
+    confidence: number;
+  } | null>(null);
 
   const [prompt, setPrompt] = useState(() => searchParams.get('q') ?? '');
   const [sending, setSending] = useState(false);
@@ -94,6 +110,15 @@ function AdvisorChatContent() {
   const attachments = useChatAttachments();
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const promptRef = useRef<HTMLTextAreaElement | null>(null);
+
+  // Grow with typed lines only (never with the placeholder), capped by max-h; resets after send
+  useLayoutEffect(() => {
+    const el = promptRef.current;
+    if (!el) return;
+    el.style.height = 'auto';
+    el.style.height = `${Math.min(Math.max(el.scrollHeight + 2, 44), 140)}px`;
+  }, [prompt]);
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
   const tempCounterRef = useRef(0);
   const skipNextLoadThreadIdRef = useRef<string | null>(null);
@@ -126,6 +151,53 @@ function AdvisorChatContent() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // A scan handed over from /scan: show it immediately and pre-attach its photo for the vision model
+  useEffect(() => {
+    const handoff = peekScanHandoff();
+    const fromScan =
+      searchParams.get('from') === 'scan' ||
+      (!!handoff?.diagnosisId && handoff.diagnosisId === initialDiagnosisId);
+    if (!handoff || !fromScan) return;
+    let cancelled = false;
+
+    const applyHandoff = () => {
+      setScanImage(handoff.imageDataUrl);
+      setDiagnosisContext({
+        id: handoff.diagnosisId ?? 'offline-scan',
+        userId: '',
+        status: 'COMPLETED',
+        imageUrl: '',
+        speciesName: handoff.crop,
+        diseaseName: handoff.condition,
+        confidence: handoff.confidence,
+        isHealthy: handoff.isHealthy,
+        rawDetections: null,
+        latitude: null,
+        longitude: null,
+        createdAt: '',
+        updatedAt: '',
+      });
+      if (!handoff.diagnosisId) {
+        setOfflineScan({
+          crop: handoff.crop.slice(0, 120),
+          condition: handoff.condition.slice(0, 160),
+          confidence: Math.min(1, Math.max(0, handoff.confidence)),
+        });
+      }
+    };
+    // sessionStorage only exists in the browser, so the handoff is applied after hydration;
+    // a mount that React discards (Strict Mode, Suspense) is cancelled and never uploads
+    void handoffImageFile(handoff).then((file) => {
+      if (cancelled) return;
+      applyHandoff();
+      if (file) attachments.addFiles([file]);
+    });
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   // Hydrate diagnosis context if ?diagnosisId= is present
   useEffect(() => {
     if (!activeDiagnosisId) {
@@ -142,9 +214,11 @@ function AdvisorChatContent() {
             id: res.id,
             userId: '',
             status: res.status,
-            imageUrl: res.imageUrl,
-            speciesName: res.speciesName ?? res.species ?? t('scan.unknownSpecies'),
-            diseaseName: res.diseaseName ?? res.disease ?? t('scan.unknownCondition'),
+            imageUrl: res.imageViewUrl ?? res.imageUrl,
+            speciesName:
+              res.speciesName ?? res.species ?? t('scan.unknownSpecies'),
+            diseaseName:
+              res.diseaseName ?? res.disease ?? t('scan.unknownCondition'),
             confidence: res.confidence ?? 0,
             isHealthy: res.isHealthy ?? false,
             rawDetections: null,
@@ -190,9 +264,7 @@ function AdvisorChatContent() {
       } catch (err) {
         if (active) {
           const msg =
-            err instanceof ApiError
-              ? err.message
-              : t('advisor.err.history');
+            err instanceof ApiError ? err.message : t('advisor.err.history');
           toast.error(msg);
         }
       } finally {
@@ -221,7 +293,11 @@ function AdvisorChatContent() {
             0,
             80
           )
-        : t('advisor.threadTitle', { date: new Date().toLocaleDateString(lang === 'bg' ? 'bg-BG' : 'en-US') });
+        : t('advisor.threadTitle', {
+            date: new Date().toLocaleDateString(
+              lang === 'bg' ? 'bg-BG' : 'en-US'
+            ),
+          });
       const newThread = await apiFetch<ChatThread>('/chat/threads', {
         method: 'POST',
         body: { title },
@@ -239,10 +315,7 @@ function AdvisorChatContent() {
     }
   };
 
-  const handleDeleteThread = async (
-    e: React.MouseEvent,
-    threadId: string
-  ) => {
+  const handleDeleteThread = async (e: React.MouseEvent, threadId: string) => {
     e.stopPropagation();
     try {
       await apiFetch(`/chat/threads/${threadId}`, { method: 'DELETE' });
@@ -262,7 +335,13 @@ function AdvisorChatContent() {
   const handleSendMessage = async (textOverride?: string) => {
     const typed = (textOverride ?? prompt).trim();
     const withFiles = !textOverride && attachments.items.length > 0;
-    if ((!typed && !withFiles) || sending || attachments.uploading || attachments.hasErrors) return;
+    if (
+      (!typed && !withFiles) ||
+      sending ||
+      attachments.uploading ||
+      attachments.hasErrors
+    )
+      return;
 
     const files = withFiles ? attachments.take() : [];
     const content = typed || t('advisor.defaultPrompt');
@@ -281,10 +360,15 @@ function AdvisorChatContent() {
       if (!targetThreadId) {
         const titleSource = typed || files[0]?.file.name || content;
         const autoTitle =
-          titleSource.length > 40 ? `${titleSource.slice(0, 40)}...` : titleSource;
+          titleSource.length > 40
+            ? `${titleSource.slice(0, 40)}...`
+            : titleSource;
         const created = await apiFetch<ChatThread>('/chat/threads', {
           method: 'POST',
-          body: { title: autoTitle.length >= 2 ? autoTitle : t('advisor.inquiryTitle') },
+          body: {
+            title:
+              autoTitle.length >= 2 ? autoTitle : t('advisor.inquiryTitle'),
+          },
         });
         targetThreadId = created.id;
         skipNextLoadThreadIdRef.current = created.id;
@@ -324,13 +408,23 @@ function AdvisorChatContent() {
             content: typed,
             language: lang,
             ...(files.length
-              ? { attachments: files.map((f) => ({ key: f.key, name: f.file.name })) }
+              ? {
+                  attachments: files.map((f) => ({
+                    key: f.key,
+                    name: f.file.name,
+                  })),
+                }
               : {}),
-            ...(activeDiagnosisId ? { diagnosisId: activeDiagnosisId } : {}),
+            ...(activeDiagnosisId
+              ? { diagnosisId: activeDiagnosisId }
+              : offlineScan
+                ? { scanContext: offlineScan }
+                : {}),
           },
         }
       );
       sent = true;
+      clearScanHandoff();
 
       setMessages((prev) =>
         dedupeById([
@@ -348,9 +442,7 @@ function AdvisorChatContent() {
       }
     } catch (err) {
       const msg =
-        err instanceof ApiError
-          ? err.message
-          : t('advisor.err.reach');
+        err instanceof ApiError ? err.message : t('advisor.err.reach');
       toast.error(msg);
     } finally {
       setSending(false);
@@ -376,7 +468,16 @@ function AdvisorChatContent() {
   const handleDismissDiagnosis = () => {
     setActiveDiagnosisId(null);
     setDiagnosisContext(null);
+    setOfflineScan(null);
+    clearScanHandoff();
+    setScanImage(null);
   };
+
+  const bannerImage =
+    scanImage ??
+    (diagnosisContext?.imageUrl.startsWith('https://')
+      ? diagnosisContext.imageUrl
+      : null);
 
   return (
     <div className="flex h-[calc(100vh-7.5rem)] overflow-hidden rounded-xl border border-border bg-card">
@@ -485,9 +586,7 @@ function AdvisorChatContent() {
               <h1 className="text-sm font-bold text-slate-900">
                 {t('advisor.title')}
               </h1>
-              <p className="text-xs text-slate-500">
-                {t('advisor.subtitle')}
-              </p>
+              <p className="text-xs text-slate-500">{t('advisor.subtitle')}</p>
             </div>
           </div>
         </div>
@@ -497,11 +596,15 @@ function AdvisorChatContent() {
           <div className="flex items-center justify-between gap-4 border-b border-emerald-200 bg-emerald-50 px-4 py-3">
             <div className="flex min-w-0 items-center gap-3">
               <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-emerald-200 bg-card">
-                {diagnosisContext.imageUrl.startsWith('http') ? (
+                {bannerImage ? (
                   /* eslint-disable-next-line @next/next/no-img-element */
                   <img
-                    src={diagnosisContext.imageUrl}
-                    alt={diagnosisContext.speciesName ? crop(diagnosisContext.speciesName) : t('advisor.altCrop')}
+                    src={bannerImage}
+                    alt={
+                      diagnosisContext.speciesName
+                        ? crop(diagnosisContext.speciesName)
+                        : t('advisor.altCrop')
+                    }
                     className="h-full w-full object-cover"
                   />
                 ) : (
@@ -528,7 +631,9 @@ function AdvisorChatContent() {
                       <AlertTriangle className="h-3 w-3" />
                     )}
                     {t('advisor.confidence', {
-                      percent: ((diagnosisContext.confidence ?? 0) * 100).toFixed(1),
+                      percent: (
+                        (diagnosisContext.confidence ?? 0) * 100
+                      ).toFixed(1),
                     })}
                   </Badge>
                 </div>
@@ -606,7 +711,10 @@ function AdvisorChatContent() {
                       )}
                     >
                       {msg.attachments && msg.attachments.length > 0 && (
-                        <MessageAttachments attachments={msg.attachments} isUser={isUser} />
+                        <MessageAttachments
+                          attachments={msg.attachments}
+                          isUser={isUser}
+                        />
                       )}
                       {isUser ? (
                         <p className="whitespace-pre-wrap">{msg.content}</p>
@@ -670,7 +778,11 @@ function AdvisorChatContent() {
                 <div className="flex items-start">
                   <div className="flex items-center gap-2 rounded-2xl border border-border bg-muted/60 px-4 py-3 text-sm text-slate-600">
                     <Loader2 className="h-4 w-4 animate-spin text-emerald-600" />
-                    <span>{t(sendingFiles ? 'advisor.reading' : 'advisor.consulting')}</span>
+                    <span>
+                      {t(
+                        sendingFiles ? 'advisor.reading' : 'advisor.consulting'
+                      )}
+                    </span>
                   </div>
                 </div>
               )}
@@ -695,12 +807,14 @@ function AdvisorChatContent() {
             if (e.dataTransfer.types.includes('Files')) e.preventDefault();
           }}
           onDragLeave={(e) => {
-            if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setDragging(false);
+            if (!e.currentTarget.contains(e.relatedTarget as Node | null))
+              setDragging(false);
           }}
           onDrop={(e) => {
             e.preventDefault();
             setDragging(false);
-            if (!sending && e.dataTransfer.files.length) attachments.addFiles(e.dataTransfer.files);
+            if (!sending && e.dataTransfer.files.length)
+              attachments.addFiles(e.dataTransfer.files);
           }}
           className="relative border-t border-border bg-muted/60 p-4"
         >
@@ -710,7 +824,11 @@ function AdvisorChatContent() {
               {t('advisor.dropHere')}
             </div>
           )}
-          <AttachmentChips items={attachments.items} onRemove={attachments.remove} disabled={sending} />
+          <AttachmentChips
+            items={attachments.items}
+            onRemove={attachments.remove}
+            disabled={sending}
+          />
           <input
             ref={fileInputRef}
             type="file"
@@ -744,10 +862,11 @@ function AdvisorChatContent() {
                   void handleSendMessage();
                 }
               }}
-              rows={2}
+              ref={promptRef}
+              rows={1}
               placeholder={t('advisor.placeholder')}
               disabled={sending}
-              className="min-h-[44px] max-h-32 flex-1 resize-none bg-card"
+              className="h-11 min-h-11 max-h-[140px] flex-1 resize-none overflow-y-auto bg-card py-[9px] leading-6 [field-sizing:fixed] md:text-sm md:leading-6"
             />
             <Button
               type="submit"

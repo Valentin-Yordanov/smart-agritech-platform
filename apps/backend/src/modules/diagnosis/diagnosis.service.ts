@@ -2,7 +2,9 @@ import { Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { Role } from '@prisma/client';
 import { InjectQueue } from '@nestjs/bullmq';
 import { Queue } from 'bullmq';
+import { UPLOAD_KEY_PATTERN } from '../../common/security';
 import { PrismaService } from '../../prisma/prisma.service';
+import { StorageService } from '../storage/storage.service';
 import { CreateDiagnosisJobDto } from './dto/create-diagnosis-job.dto';
 
 export const DIAGNOSIS_QUEUE_NAME = 'diagnosis-queue';
@@ -34,12 +36,16 @@ export class DiagnosisService {
   constructor(
     private readonly prisma: PrismaService,
     @InjectQueue(DIAGNOSIS_QUEUE_NAME) private readonly diagnosisQueue: Queue,
+    private readonly storage: StorageService,
   ) {}
 
   /**
    * Creates a pending Diagnosis record in Prisma and enqueues the inference job into BullMQ.
    */
-  async enqueueDiagnosis(dto: CreateDiagnosisJobDto, userId: string): Promise<EnqueueResponse> {
+  async enqueueDiagnosis(
+    dto: CreateDiagnosisJobDto,
+    userId: string,
+  ): Promise<EnqueueResponse> {
     // Owner always comes from the verified JWT, never from the request body
     const assignedUserId = userId;
 
@@ -63,7 +69,9 @@ export class DiagnosisService {
       },
     });
 
-    this.logger.log(`Created pending diagnosis ${pendingDiagnosis.id}. Enqueuing to BullMQ...`);
+    this.logger.log(
+      `Created pending diagnosis ${pendingDiagnosis.id}. Enqueuing to BullMQ...`,
+    );
 
     // Enqueue job into BullMQ
     const job = await this.diagnosisQueue.add(
@@ -89,7 +97,8 @@ export class DiagnosisService {
       diagnosisId: pendingDiagnosis.id,
       status: 'PENDING',
       jobId: String(job.id),
-      message: 'Diagnosis job successfully enqueued for asynchronous AI inference.',
+      message:
+        'Diagnosis job successfully enqueued for asynchronous AI inference.',
     };
   }
 
@@ -110,20 +119,31 @@ export class DiagnosisService {
     });
 
     // Someone else's scan answers 404, so IDs from the public outbreak map reveal nothing
-    if (!diagnosis || (diagnosis.userId !== requester.id && requester.role !== Role.ADMIN)) {
-      throw new NotFoundException(`Diagnosis record with ID "${id}" was not found.`);
+    if (
+      !diagnosis ||
+      (diagnosis.userId !== requester.id && requester.role !== Role.ADMIN)
+    ) {
+      throw new NotFoundException(
+        `Diagnosis record with ID "${id}" was not found.`,
+      );
     }
 
     const treatment = (diagnosis.treatmentPlan as Record<string, any>) || {};
 
     return {
       id: diagnosis.id,
-      status: treatment.status || (diagnosis.diseaseName === 'PROCESSING' ? 'PENDING' : 'COMPLETED'),
+      status:
+        treatment.status ||
+        (diagnosis.diseaseName === 'PROCESSING' ? 'PENDING' : 'COMPLETED'),
       species: diagnosis.speciesName,
       disease: diagnosis.diseaseName,
       confidence: diagnosis.confidence,
       isHealthy: diagnosis.isHealthy,
       imageUrl: diagnosis.imageUrl,
+      // Browser-loadable URL for the owner's own scan photo (scans live in the public bucket)
+      imageViewUrl: UPLOAD_KEY_PATTERN.test(diagnosis.imageUrl)
+        ? this.storage.publicUrlFor(diagnosis.imageUrl)
+        : null,
       latitude: diagnosis.latitude,
       longitude: diagnosis.longitude,
       treatmentPlan: diagnosis.treatmentPlan,
@@ -136,14 +156,19 @@ export class DiagnosisService {
   /**
    * Returns geo-coordinates and disease summaries for infected crops across the network.
    */
-  async getOutbreaks(): Promise<{ totalOutbreaks: number; outbreaks: OutbreakItem[] }> {
+  async getOutbreaks(): Promise<{
+    totalOutbreaks: number;
+    outbreaks: OutbreakItem[];
+  }> {
     const infectedDiagnoses = await this.prisma.diagnosis.findMany({
       where: {
         isHealthy: false,
         latitude: { not: null },
         longitude: { not: null },
         NOT: {
-          diseaseName: { in: ['PROCESSING', 'Pending Identification', 'FAILED'] },
+          diseaseName: {
+            in: ['PROCESSING', 'Pending Identification', 'FAILED'],
+          },
         },
       },
       select: {

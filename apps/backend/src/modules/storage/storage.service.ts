@@ -122,15 +122,17 @@ export class StorageService {
     const uploadUrl = await getSignedUrl(this.s3Client, command, {
       expiresIn: 300,
     });
-    const publicUrl = isChat
-      ? ''
-      : `${this.publicDomain.replace(/\/+$/, '')}/${fileKey}`;
+    const publicUrl = isChat ? '' : this.publicUrlFor(fileKey);
 
     this.logger.log(
       `Generated presigned upload URL for key: ${fileKey} (expires in 300s)`,
     );
 
     return { uploadUrl, fileKey, publicUrl };
+  }
+
+  publicUrlFor(key: string): string {
+    return `${this.publicDomain.replace(/\/+$/, '')}/${key}`;
   }
 
   /** Short-lived GET URL for a private chat object; callers must check ownership first. */

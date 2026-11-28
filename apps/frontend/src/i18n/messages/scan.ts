@@ -76,13 +76,13 @@ export const scan = defineMessages({
   'scan.badgeHealthy': ['Healthy', 'Здрав'],
   'scan.badgeAlert': ['Pathogen Alert', 'Сигнал за патоген'],
   'scan.consult': ['Consult AI Agronomist about this scan', 'Консултирайте се с ИИ агронома за това сканиране'],
-  'scan.consultNeedsCloud': [
-    'Cloud diagnosis required for RAG consultation',
-    'За RAG консултация е нужна облачна диагностика',
+  'scan.consultHint': [
+    'Your photo and this result will be attached to the chat.',
+    'Снимката и този резултат ще бъдат прикачени към чата.',
   ],
-  'scan.consultNeedsCloudHint': [
-    'RAG Agronomic Advisor requires an online cloud diagnosis ID. Reconnect and run Cloud Diagnosis to link this scan.',
-    'RAG агрономическият съветник изисква идентификатор от онлайн облачна диагностика. Възстановете връзката и стартирайте облачна диагностика, за да свържете това сканиране.',
+  'scan.consultOfflineHint': [
+    'You are offline. The chat opens with your photo attached; sending needs a connection.',
+    'Няма връзка. Чатът ще се отвори с прикачена снимка; за изпращане е нужна връзка.',
   ],
 
   'scan.toast.unsupported': [

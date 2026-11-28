@@ -1,7 +1,8 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { saveScanHandoff } from '@/lib/scan-handoff';
 import {
   UploadCloud,
   Camera,
@@ -32,7 +33,7 @@ import { addScanToHistory } from '@/lib/scan-history';
 import { MODEL_INFO, SAMPLE_SPECIMENS, SampleSpecimen, isUncertainResult } from '@/lib/platform-info';
 import { useI18n } from '@/i18n/language-provider';
 import type { MessageKey } from '@/i18n/messages';
-import { Button, buttonVariants } from '@/components/ui/button';
+import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import {
   Card,
@@ -125,6 +126,8 @@ export default function ScanPage() {
 
   const [stage, setStage] = useState<ScanStage>('idle');
   const [result, setResult] = useState<ScanResult | null>(null);
+  const [consulting, setConsulting] = useState(false);
+  const router = useRouter();
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const pollTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -309,6 +312,24 @@ export default function ScanPage() {
     },
     [recordResult, t]
   );
+
+  const handleConsult = async () => {
+    if (!result || consulting) return;
+    setConsulting(true);
+    await saveScanHandoff(
+      {
+        diagnosisId: result.id,
+        mode: result.mode,
+        crop: result.speciesName,
+        condition: result.diseaseName,
+        confidence: result.confidence,
+        isHealthy: result.isHealthy,
+        fileName: selectedFile?.name ?? 'scan.jpg',
+      },
+      result.imageUrl
+    );
+    router.push(result.id ? `/advisor?diagnosisId=${result.id}` : '/advisor?from=scan');
+  };
 
   const handleRunScan = async () => {
     if (!selectedFile || !previewUrl) {
@@ -801,34 +822,25 @@ export default function ScanPage() {
 
                 {/* Consult AI Agronomist CTA */}
                 <div className="border-t border-border pt-4">
-                  {result.id ? (
-                    <Link
-                      href={`/advisor?diagnosisId=${result.id}`}
-                      className={cn(
-                        buttonVariants({ size: 'lg' }),
-                        'w-full bg-emerald-600 hover:bg-emerald-700'
-                      )}
+                  <div className="space-y-2">
+                    <Button
+                      type="button"
+                      size="lg"
+                      onClick={handleConsult}
+                      disabled={consulting}
+                      className="w-full bg-emerald-600 hover:bg-emerald-700"
                     >
-                      <MessageSquareText className="mr-2 h-4 w-4" />
-                      {t('scan.consult')}
-                    </Link>
-                  ) : (
-                    <div className="space-y-2">
-                      <Button
-                        type="button"
-                        size="lg"
-                        disabled
-                        className="w-full"
-                        title={t('scan.consultNeedsCloud')}
-                      >
+                      {consulting ? (
+                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                      ) : (
                         <MessageSquareText className="mr-2 h-4 w-4" />
-                        {t('scan.consult')}
-                      </Button>
-                      <p className="text-center text-xs text-slate-500">
-                        {t('scan.consultNeedsCloudHint')}
-                      </p>
-                    </div>
-                  )}
+                      )}
+                      {t('scan.consult')}
+                    </Button>
+                    <p className="text-center text-xs text-slate-500">
+                      {t(isOnline ? 'scan.consultHint' : 'scan.consultOfflineHint')}
+                    </p>
+                  </div>
                 </div>
               </div>
             )}

@@ -233,6 +233,13 @@ export class ChatService {
           confidence: diag.confidence,
         };
       }
+    } else if (dto.scanContext) {
+      // Offline (on-device) scans have no server record, so the client reports the result
+      diagnosisContext = {
+        crop: dto.scanContext.crop,
+        disease: dto.scanContext.condition,
+        confidence: dto.scanContext.confidence,
+      };
     }
 
     // 4. Multi-turn history (chronological); earlier files are represented by their saved summaries
