@@ -131,13 +131,60 @@
   html {
     @apply font-sans;
   }
+  /* Safety net for third-party and one-off animations that have no motion-reduce variant */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
 }
 @utility surface {
   @apply rounded-xl border border-border/80 bg-card shadow-[0_1px_2px_rgb(30_50_30/0.04),0_4px_16px_-8px_rgb(30_50_30/0.08)];
 }
 
+/* Tailwind 4 moves elements with the `translate`/`scale` properties, so those are what we transition */
 @utility lift {
-  @apply transition-[transform,box-shadow,border-color] duration-200 ease-out hover:-translate-y-0.5 hover:shadow-[0_2px_4px_rgb(30_50_30/0.05),0_12px_28px_-12px_rgb(30_50_30/0.18)];
+  @apply transition-[translate,scale,box-shadow,border-color] duration-200 ease-out hover:shadow-[0_2px_4px_rgb(30_50_30/0.05),0_12px_28px_-12px_rgb(30_50_30/0.18)] motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0;
+}
+
+/* Tactile press for clickable tiles and chips that are not <Button> */
+@utility press {
+  @apply transition-[scale,background-color,border-color,color] duration-150 ease-out motion-safe:active:scale-[0.98];
+}
+
+/* Entrance for cards and results; set --stagger (0-8) on list items for a short cascade */
+@utility reveal {
+  animation: reveal-up 260ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(min(var(--stagger, 0), 8) * 45ms);
+  @media (prefers-reduced-motion: reduce), print {
+    animation: none;
+  }
+}
+
+/* Cross-fade when a panel's content is swapped (re-key the element to replay) */
+@utility fade-swap {
+  animation: fade-in 200ms ease-out both;
+  @media (prefers-reduced-motion: reduce), print {
+    animation: none;
+  }
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
 }
 
 @utility bg-field-grid {
@@ -165,10 +212,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .animate-scan-sweep,
-  .animate-drop-pulse,
-  .lift {
+  .animate-drop-pulse {
     animation: none;
-    transition: none;
-    transform: none;
   }
 }

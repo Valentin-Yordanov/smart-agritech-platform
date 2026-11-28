@@ -257,7 +257,7 @@ export default function CommunityFeedPage() {
           <Skeleton className="h-44 w-full rounded-xl" />
         </div>
       ) : posts.length === 0 ? (
-        <Card className="border-border py-12 text-center">
+        <Card className="py-12 text-center">
           <CardContent className="space-y-4">
             <div className="space-y-1">
               <p className="text-base font-semibold text-slate-800">
@@ -299,14 +299,15 @@ export default function CommunityFeedPage() {
         </Card>
       ) : (
         <div className="space-y-4">
-          {posts.map((post) => {
+          {posts.map((post, index) => {
             const isSpecialist = post.author.role !== 'USER';
             const canDelete = canDeleteCommunityItem(user, post.authorId);
             return (
               // The title link stretches over the whole card, so the delete button can sit beside it without nesting
               <Card
                 key={post.id}
-                className="relative border-border transition-colors focus-within:border-emerald-300 hover:border-emerald-300"
+                className="lift reveal relative focus-within:border-emerald-300 hover:border-emerald-300"
+                style={{ '--stagger': index } as React.CSSProperties}
               >
                 <CardHeader className="pb-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">

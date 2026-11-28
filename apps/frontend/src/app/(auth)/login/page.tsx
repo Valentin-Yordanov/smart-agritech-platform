@@ -71,7 +71,7 @@ export default function LoginPage() {
           {t('auth.backHome')}
         </Link>
 
-        <Card className="border-border bg-card">
+        <Card>
           <CardHeader className="space-y-2 text-center">
             <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-lg border border-emerald-200 bg-emerald-50 text-emerald-700">
               <Sprout className="h-5 w-5" />
@@ -85,7 +85,7 @@ export default function LoginPage() {
           </CardHeader>
 
           <form onSubmit={handleSubmit}>
-            <CardContent className="space-y-4">
+            <CardContent className="space-y-4 pb-6">
               <div className="space-y-1.5">
                 <Label htmlFor="email">{t('auth.email')}</Label>
                 <Input
@@ -112,7 +112,7 @@ export default function LoginPage() {
                 />
               </div>
             </CardContent>
-            <CardFooter className="flex flex-col space-y-4 pt-2">
+            <CardFooter className="flex flex-col space-y-4">
               <Button
                 type="submit"
                 className="w-full bg-emerald-700 text-white hover:bg-emerald-800"

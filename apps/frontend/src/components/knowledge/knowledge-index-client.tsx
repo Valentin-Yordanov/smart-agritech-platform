@@ -56,7 +56,7 @@ function Chip({ active, onClick, children }: { active: boolean; onClick: () => v
       aria-pressed={active}
       onClick={onClick}
       className={cn(
-        'inline-flex items-center gap-1 rounded-md border px-2 py-1 text-xs leading-none font-medium whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:ring-emerald-500/40 focus-visible:outline-none',
+        'press inline-flex items-center gap-1 rounded-md border px-2 py-1 text-xs leading-none font-medium whitespace-nowrap focus-visible:ring-2 focus-visible:ring-emerald-500/40 focus-visible:outline-none',
         active ? 'border-slate-900 bg-slate-900 text-white' : 'border-border bg-card text-slate-600 hover:border-slate-400'
       )}
     >
@@ -269,7 +269,7 @@ export function KnowledgeIndexClient({ guides }: KnowledgeIndexClientProps) {
 
       {/* Guide Cards Grid */}
       {filteredGuides.length === 0 ? (
-        <Card className="border-border py-12 text-center">
+        <Card className="py-12 text-center">
           <CardContent className="space-y-3">
             <p className="text-base font-semibold text-slate-800">{t('kb.noMatch')}</p>
             <p className="text-sm text-balance text-slate-500">
@@ -288,10 +288,10 @@ export function KnowledgeIndexClient({ guides }: KnowledgeIndexClientProps) {
             <Link
               key={guide.slug}
               href={`/knowledge/${guide.slug}`}
-              className="group animate-in fade-in slide-in-from-bottom-1 block h-full min-w-0 fill-mode-both duration-300"
-              style={{ animationDelay: `${Math.min(i, 8) * 30}ms` }}
+              className="group reveal block h-full min-w-0 rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/50"
+              style={{ '--stagger': i } as React.CSSProperties}
             >
-              <Card className="lift flex h-full min-w-0 flex-col border-border group-hover:border-emerald-300">
+              <Card className="lift flex h-full min-w-0 flex-col group-hover:border-emerald-300">
                 <CardHeader className="min-w-0 space-y-2">
                   <div className="flex min-w-0 items-center gap-2">
                     <span

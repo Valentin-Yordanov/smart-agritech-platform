@@ -463,7 +463,7 @@ export default function ScanPage() {
 
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Left Column: Upload & Controls */}
-        <Card className="border-border lg:col-span-5">
+        <Card className="lg:col-span-5">
           <CardHeader>
             <CardTitle className="text-lg">{t('scan.capture')}</CardTitle>
             <CardDescription>
@@ -500,7 +500,7 @@ export default function ScanPage() {
               }}
               onClick={() => fileInputRef.current?.click()}
               className={cn(
-                'group relative flex cursor-pointer flex-col items-center justify-center overflow-hidden rounded-xl border-2 border-dashed p-8 text-center transition-all duration-200 ease-out outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/50',
+                'group relative flex cursor-pointer flex-col items-center justify-center overflow-hidden rounded-xl border-2 border-dashed p-8 text-center transition-[border-color,background-color,box-shadow] duration-200 ease-out outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/50',
                 isDragging
                   ? 'animate-drop-pulse scale-[1.02] border-emerald-500 bg-emerald-50'
                   : 'border-slate-300 bg-muted/50 hover:border-emerald-400 hover:bg-emerald-50/40'
@@ -574,10 +574,10 @@ export default function ScanPage() {
                       disabled={isProcessing || loadingSample !== null}
                       title={`${sampleLabel}: ${sampleHint}`}
                       className={cn(
-                        'group/sample relative overflow-hidden rounded-lg border text-left transition-all duration-200 disabled:opacity-60',
+                        'group/sample lift relative overflow-hidden rounded-lg border text-left disabled:opacity-60',
                         isActive
                           ? 'border-emerald-500 ring-2 ring-emerald-500/30'
-                          : 'border-border hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-md'
+                          : 'hover:border-emerald-300'
                       )}
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -585,7 +585,7 @@ export default function ScanPage() {
                         src={sample.file}
                         alt=""
                         loading="lazy"
-                        className="aspect-square w-full object-cover transition-transform duration-300 group-hover/sample:scale-105"
+                        className="aspect-square w-full object-cover transition-[scale] duration-300 ease-out motion-safe:group-hover/sample:scale-105"
                       />
                       <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-1.5 pt-4 pb-1 text-[10px] leading-tight font-semibold text-white">
                         {sampleLabel}
@@ -725,7 +725,7 @@ export default function ScanPage() {
         </Card>
 
         {/* Right Column: Detection Canvas & Clinical Diagnosis */}
-        <Card className="border-border lg:col-span-7">
+        <Card className="lg:col-span-7">
           <CardHeader className="flex flex-row items-center justify-between space-y-0">
             <div>
               <CardTitle className="text-lg">
@@ -773,7 +773,7 @@ export default function ScanPage() {
             )}
 
             {result && isUncertainResult(result.speciesName, result.diseaseName) && (
-              <div className="space-y-5 rounded-xl border border-amber-200 bg-amber-50/50 p-5">
+              <div className="reveal space-y-5 rounded-xl border border-amber-200 bg-amber-50/50 p-5">
                 <UncertainGuidance
                   onRetake={() => fileInputRef.current?.click()}
                   onReset={handleReset}
@@ -785,7 +785,7 @@ export default function ScanPage() {
             )}
 
             {result && !isUncertainResult(result.speciesName, result.diseaseName) && (
-              <div className="animate-in fade-in slide-in-from-bottom-1 space-y-5 rounded-xl border border-border bg-muted/60 p-5 duration-300">
+              <div className="reveal space-y-5 rounded-xl border bg-muted/60 p-5">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <p className="text-xs font-semibold tracking-wider text-slate-500 uppercase">

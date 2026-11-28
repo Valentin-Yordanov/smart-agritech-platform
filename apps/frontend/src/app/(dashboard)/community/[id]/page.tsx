@@ -175,7 +175,7 @@ function CommunityThreadDetailContent() {
           <ArrowLeft className="h-4 w-4" />
           {t('thread.back')}
         </Link>
-        <Card className="border-border py-12 text-center">
+        <Card className="py-12 text-center">
           <CardContent>
             <p className="text-base font-semibold text-slate-800">
               {t('thread.notFound')}
@@ -223,7 +223,7 @@ function CommunityThreadDetailContent() {
       </div>
 
       {/* Main Post Card */}
-      <Card className="border-border">
+      <Card>
         <CardHeader className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
@@ -309,7 +309,7 @@ function CommunityThreadDetailContent() {
             </div>
           </form>
         ) : (
-          <Card className="border-border bg-muted/60 p-4 text-center text-sm text-slate-600">
+          <Card className="bg-muted/60 p-4 text-center text-sm text-slate-600">
             <Link
               href="/login"
               className="font-semibold text-emerald-700 hover:underline"
@@ -330,7 +330,7 @@ function CommunityThreadDetailContent() {
             {comments.map((comment) => {
               const canDeleteComment = canDeleteCommunityItem(user, comment.authorId);
               return (
-                <Card key={comment.id} className="border-border">
+                <Card key={comment.id} className="reveal">
                   <CardContent className="space-y-2 pt-4">
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2">

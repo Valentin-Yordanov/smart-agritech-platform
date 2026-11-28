@@ -681,7 +681,7 @@ function AdvisorChatContent() {
                     type="button"
                     onClick={() => handleSendMessage(t(chipKey))}
                     disabled={sending}
-                    className="rounded-full border border-emerald-200 bg-emerald-50/70 px-4 py-2 text-xs font-medium text-emerald-900 transition-colors hover:bg-emerald-100"
+                    className="press rounded-full border border-emerald-200 bg-emerald-50/70 px-4 py-2 text-xs font-medium text-emerald-900 hover:bg-emerald-100 disabled:opacity-60"
                   >
                     {t(chipKey)}
                   </button>
@@ -698,7 +698,7 @@ function AdvisorChatContent() {
                   <div
                     key={msg.id}
                     className={cn(
-                      'flex flex-col',
+                      'reveal flex flex-col',
                       isUser ? 'items-end' : 'items-start'
                     )}
                   >
@@ -775,7 +775,7 @@ function AdvisorChatContent() {
               })}
 
               {sending && (
-                <div className="flex items-start">
+                <div className="reveal flex items-start">
                   <div className="flex items-center gap-2 rounded-2xl border border-border bg-muted/60 px-4 py-3 text-sm text-slate-600">
                     <Loader2 className="h-4 w-4 animate-spin text-emerald-600" />
                     <span>

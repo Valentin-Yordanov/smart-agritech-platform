@@ -107,8 +107,8 @@ export function PipelineWalkthrough() {
               <div className="animate-in fade-in mt-2.5 duration-300">
                 <div className="relative h-2 rounded-full bg-slate-200">
                   <div
-                    className="h-full rounded-full bg-emerald-500 transition-all duration-700"
-                    style={{ width: `${RUN.classification.confidence * 100}%` }}
+                    className="h-full w-full origin-left rounded-full bg-emerald-500 transition-[scale] duration-700 ease-out"
+                    style={{ scale: `${RUN.classification.confidence} 1` }}
                   />
                   <div className="absolute -top-1 h-4 w-0.5 bg-slate-900" style={{ left: `${THRESHOLD_PCT}%` }} />
                 </div>

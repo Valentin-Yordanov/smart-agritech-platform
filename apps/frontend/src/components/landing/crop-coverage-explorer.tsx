@@ -142,10 +142,10 @@ export function CropCoverageExplorer() {
                   type="button"
                   onClick={() => setSelected(crop.name)}
                   className={cn(
-                    'inline-flex items-center gap-1.5 rounded-full border py-1.5 pr-3 pl-2 text-xs font-medium transition-all duration-150',
+                    'press inline-flex items-center gap-1.5 rounded-full border py-1.5 pr-3 pl-2 text-xs font-medium',
                     isActive
                       ? 'border-emerald-600 bg-emerald-600 text-white shadow-sm'
-                      : 'border-border bg-card text-slate-700 hover:-translate-y-px hover:border-emerald-300 hover:text-emerald-800'
+                      : 'bg-card text-slate-700 hover:border-emerald-300 hover:text-emerald-800'
                   )}
                 >
                   <span aria-hidden className="text-sm leading-none">
@@ -161,7 +161,7 @@ export function CropCoverageExplorer() {
           </div>
 
           {activeCrop && (
-            <div key={activeCrop.name + category} className="animate-in fade-in slide-in-from-bottom-1 space-y-4 p-5 duration-300">
+            <div key={activeCrop.name + category} className="fade-swap space-y-4 p-5">
               <div>
                 <p className="text-xs font-semibold tracking-wider text-emerald-700 uppercase">
                   {t(`coverage.cat.${activeCrop.category}` as MessageKey)}

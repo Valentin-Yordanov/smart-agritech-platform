@@ -16,7 +16,7 @@ export function UncertainGuidance({ onRetake, onReset }: { onRetake: () => void;
   const { t } = useI18n();
 
   return (
-    <div className="animate-in fade-in slide-in-from-bottom-1 space-y-4 duration-300">
+    <div className="space-y-4">
       <div>
         <p className="text-xs font-semibold tracking-wider text-amber-700 uppercase">{t('uncertain.eyebrow')}</p>
         <h2 className="mt-1 text-lg font-bold text-slate-900">{t('uncertain.title')}</h2>

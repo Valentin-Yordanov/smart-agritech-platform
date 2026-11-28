@@ -137,8 +137,12 @@ export default function LandingPage() {
 
         {/* Feature Overview */}
         <section className="mt-16 grid gap-4 md:grid-cols-3">
-          {FEATURES.map(({ icon: Icon, titleKey, textKey }) => (
-            <div key={titleKey} className="surface lift p-6">
+          {FEATURES.map(({ icon: Icon, titleKey, textKey }, index) => (
+            <div
+              key={titleKey}
+              className="surface reveal p-6"
+              style={{ '--stagger': index } as React.CSSProperties}
+            >
               <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700">
                 <Icon className="h-4.5 w-4.5" />
               </span>

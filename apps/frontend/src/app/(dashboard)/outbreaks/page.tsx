@@ -31,7 +31,7 @@ import {
 
 const OutbreakMap = dynamic(() => import('@/components/map/outbreak-map'), {
   ssr: false,
-  loading: () => <Skeleton className="h-[520px] w-full rounded-xl" />,
+  loading: () => <Skeleton className="h-full w-full rounded-none" />,
 });
 
 interface BackendOutbreakItem {
@@ -272,7 +272,7 @@ export default function OutbreaksPage() {
       {/* Map + Telemetry Sidebar */}
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Map Container */}
-        <Card className="overflow-hidden border-border lg:col-span-8">
+        <Card className="lg:col-span-8">
           <CardContent className="h-[540px] p-0">
             {loading ? (
               <Skeleton className="h-full w-full rounded-none" />
@@ -284,7 +284,7 @@ export default function OutbreaksPage() {
 
         {/* Side Telemetry Summary Panel */}
         <div className="space-y-4 lg:col-span-4">
-          <Card className="border-border">
+          <Card>
             <CardHeader className="pb-3">
               <CardTitle className="flex items-center gap-2 text-base">
                 <Activity className="h-4 w-4 text-emerald-600" />
@@ -314,7 +314,7 @@ export default function OutbreaksPage() {
             </CardContent>
           </Card>
 
-          <Card className="border-border">
+          <Card>
             <CardHeader className="pb-3">
               <CardTitle className="flex items-center gap-2 text-base">
                 <AlertTriangle className="h-4 w-4 text-amber-500" />
@@ -361,7 +361,7 @@ export default function OutbreaksPage() {
             </CardContent>
           </Card>
 
-          <Card className="border-border">
+          <Card>
             <CardHeader className="pb-2">
               <CardTitle className="text-sm">{t('out.legend')}</CardTitle>
             </CardHeader>

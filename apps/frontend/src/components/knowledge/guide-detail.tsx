@@ -73,9 +73,10 @@ function GuideSection({
           </span>
           <span className="block text-xs text-slate-500">{subtitle}</span>
         </span>
-        <ChevronDown className="h-4 w-4 shrink-0 text-slate-400 transition-transform group-open:rotate-180" />
+        <ChevronDown className="h-4 w-4 shrink-0 text-slate-400 transition-[rotate] duration-200 ease-out group-open:rotate-180" />
       </summary>
-      <div className="border-t border-border/80 p-5">{children}</div>
+      {/* The animation replays each time the section opens, because the content goes from hidden to shown */}
+      <div className="fade-swap border-t border-border/80 p-5">{children}</div>
     </details>
   );
 }

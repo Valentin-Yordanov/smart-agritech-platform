@@ -155,7 +155,7 @@ export default function DashboardOverviewPage() {
               onClick={() => setFilter(key)}
               aria-pressed={active}
               className={cn(
-                'surface lift p-4 text-left',
+                'surface lift p-4 text-left outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/50',
                 active && 'border-emerald-400 ring-2 ring-emerald-500/20'
               )}
             >
@@ -267,7 +267,11 @@ export default function DashboardOverviewPage() {
       {/* Quick Action Modules */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
         {MODULES.map(({ href, icon: Icon, id }) => (
-          <Link key={href} href={href} className="surface lift group flex flex-col p-4 hover:border-emerald-300">
+          <Link
+            key={href}
+            href={href}
+            className="surface lift group flex flex-col p-4 outline-none hover:border-emerald-300 focus-visible:ring-2 focus-visible:ring-emerald-500/50"
+          >
             <Icon className="h-5 w-5 text-emerald-700" />
             <h3 className="mt-3 text-sm font-semibold text-slate-900 transition-colors group-hover:text-emerald-700">
               {t(`dash.mod.${id}.title` as MessageKey)}
