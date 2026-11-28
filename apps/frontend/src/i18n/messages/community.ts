@@ -2,7 +2,6 @@ import { defineMessages } from '@/i18n/config';
 
 export const community = defineMessages({
   'role.USER': ['USER', 'ПОТРЕБИТЕЛ'],
-  'role.EXPERT': ['EXPERT', 'ЕКСПЕРТ'],
   'role.ADMIN': ['ADMIN', 'АДМИНИСТРАТОР'],
 
   'com.title': ['Agronomist Community Hub', 'Общност на агрономите'],
@@ -61,6 +60,10 @@ export const community = defineMessages({
   'com.err.load': ['Failed to load community discussions', 'Дискусиите не можаха да се заредят'],
   'com.err.publish': ['Failed to publish post', 'Публикацията не можа да бъде добавена'],
   'com.published': ['Discussion published to Community Hub', 'Дискусията е публикувана в общността'],
+  'com.confirmDelete': [
+    'Delete "{title}"? This cannot be undone.',
+    'Да се изтрие ли „{title}“? Това действие е необратимо.',
+  ],
 
   'thread.back': ['Back to Community Hub', 'Обратно към общността'],
   'thread.notFound': ['Discussion not found', 'Дискусията не е намерена'],

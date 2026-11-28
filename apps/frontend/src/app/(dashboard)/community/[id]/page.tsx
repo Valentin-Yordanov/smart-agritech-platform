@@ -15,6 +15,7 @@ import { toast } from 'sonner';
 import { cn } from 'cn';
 import { useAuth } from '@/context/auth-context';
 import { apiFetch, ApiError } from '@/lib/api';
+import { canDeleteCommunityItem } from '@/lib/permissions';
 import { Comment, Post } from '@/types/api';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
@@ -186,8 +187,7 @@ function CommunityThreadDetailContent() {
   }
 
   const comments = post.comments ?? [];
-  const canDeletePost =
-    user && (user.id === post.authorId || user.role === 'ADMIN');
+  const canDeletePost = canDeleteCommunityItem(user, post.authorId);
 
   return (
     <div className="mx-auto max-w-4xl space-y-6">
@@ -328,7 +328,7 @@ function CommunityThreadDetailContent() {
         ) : (
           <div className="space-y-3">
             {comments.map((comment) => {
-              const isOwnComment = user?.id === comment.authorId;
+              const canDeleteComment = canDeleteCommunityItem(user, comment.authorId);
               return (
                 <Card key={comment.id} className="border-border">
                   <CardContent className="space-y-2 pt-4">
@@ -353,7 +353,7 @@ function CommunityThreadDetailContent() {
                         </span>
                       </div>
 
-                      {isOwnComment && (
+                      {canDeleteComment && (
                         <Button
                           type="button"
                           variant="ghost"

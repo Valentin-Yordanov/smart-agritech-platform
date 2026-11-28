@@ -12,11 +12,13 @@ import {
   ChevronRight,
   Users,
   X,
+  Trash2,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { cn } from 'cn';
 import { useAuth } from '@/context/auth-context';
 import { apiFetch, ApiError } from '@/lib/api';
+import { canDeleteCommunityItem } from '@/lib/permissions';
 import { uploadFile, UploadError } from '@/lib/upload';
 import { PaginatedResponse, Post } from '@/types/api';
 import { Button } from '@/components/ui/button';
@@ -57,6 +59,24 @@ export default function CommunityFeedPage() {
   const [searchInput, setSearchInput] = useState('');
   const [debouncedSearch, setDebouncedSearch] = useState('');
   const [refreshTick, setRefreshTick] = useState(0);
+  const [deletingPostId, setDeletingPostId] = useState<string | null>(null);
+
+  const handleDeletePost = async (post: Post) => {
+    if (!window.confirm(t('com.confirmDelete', { title: post.title }))) return;
+    setDeletingPostId(post.id);
+    try {
+      await apiFetch(`/community/posts/${post.id}`, { method: 'DELETE' });
+      setPosts((prev) => prev.filter((p) => p.id !== post.id));
+      setTotal((prev) => Math.max(0, prev - 1));
+      toast.success(t('thread.postDeleted'));
+    } catch (err) {
+      toast.error(
+        err instanceof ApiError ? err.message : t('thread.err.deletePost')
+      );
+    } finally {
+      setDeletingPostId(null);
+    }
+  };
 
   // New Discussion Dialog state
   const [dialogOpen, setDialogOpen] = useState(false);
@@ -96,10 +116,7 @@ export default function CommunityFeedPage() {
         }
       } catch (err) {
         if (active) {
-          const msg =
-            err instanceof ApiError
-              ? err.message
-              : t('com.err.load');
+          const msg = err instanceof ApiError ? err.message : t('com.err.load');
           toast.error(msg);
         }
       } finally {
@@ -153,11 +170,13 @@ export default function CommunityFeedPage() {
       let imageUrl: string | undefined;
 
       if (imageFile) {
-        const presigned = await uploadFile(imageFile, 'community').catch((err: unknown) => {
-          throw err instanceof UploadError
-            ? new Error(t('com.err.upload', { status: err.status }))
-            : err;
-        });
+        const presigned = await uploadFile(imageFile, 'community').catch(
+          (err: unknown) => {
+            throw err instanceof UploadError
+              ? new Error(t('com.err.upload', { status: err.status }))
+              : err;
+          }
+        );
         imageUrl = presigned.publicUrl;
       }
 
@@ -282,73 +301,96 @@ export default function CommunityFeedPage() {
         <div className="space-y-4">
           {posts.map((post) => {
             const isSpecialist = post.author.role !== 'USER';
+            const canDelete = canDeleteCommunityItem(user, post.authorId);
             return (
-              <Link
+              // The title link stretches over the whole card, so the delete button can sit beside it without nesting
+              <Card
                 key={post.id}
-                href={`/community/${post.id}`}
-                className="block"
+                className="relative border-border transition-colors focus-within:border-emerald-300 hover:border-emerald-300"
               >
-                <Card className="border-border transition-colors hover:border-emerald-300">
-                  <CardHeader className="pb-3">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div className="flex items-center gap-2">
-                        <span className="text-sm font-semibold text-slate-900">
-                          {post.author.fullName}
-                        </span>
-                        <Badge
-                          variant="outline"
-                          className={cn(
-                            'text-[11px] font-semibold',
-                            isSpecialist
-                              ? 'border-emerald-300 bg-emerald-50 text-emerald-800'
-                              : 'border-border bg-slate-100 text-slate-700'
-                          )}
-                        >
-                          {tr(`role.${post.author.role}`, post.author.role)}
-                        </Badge>
-                      </div>
-                      <span className="text-xs text-slate-500">
-                        {new Date(post.createdAt).toLocaleDateString(dateLocale, {
-                          month: 'short',
-                          day: 'numeric',
-                          year: 'numeric',
-                        })}
+                <CardHeader className="pb-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <span className="text-sm font-semibold text-slate-900">
+                        {post.author.fullName}
                       </span>
+                      <Badge
+                        variant="outline"
+                        className={cn(
+                          'text-[11px] font-semibold',
+                          isSpecialist
+                            ? 'border-emerald-300 bg-emerald-50 text-emerald-800'
+                            : 'border-border bg-slate-100 text-slate-700'
+                        )}
+                      >
+                        {tr(`role.${post.author.role}`, post.author.role)}
+                      </Badge>
                     </div>
-                    <CardTitle className="pt-1 text-lg text-slate-900">
+                    <span className="text-xs text-slate-500">
+                      {new Date(post.createdAt).toLocaleDateString(dateLocale, {
+                        month: 'short',
+                        day: 'numeric',
+                        year: 'numeric',
+                      })}
+                    </span>
+                  </div>
+                  <CardTitle className="pt-1 text-lg text-slate-900">
+                    <Link
+                      href={`/community/${post.id}`}
+                      className="outline-none after:absolute after:inset-0 after:rounded-xl after:content-['']"
+                    >
                       {post.title}
-                    </CardTitle>
-                  </CardHeader>
+                    </Link>
+                  </CardTitle>
+                </CardHeader>
 
-                  <CardContent className="space-y-3 pb-3">
-                    <CardDescription className="line-clamp-3 text-sm leading-relaxed text-slate-600">
-                      {post.content}
-                    </CardDescription>
+                <CardContent className="space-y-3 pb-3">
+                  <CardDescription className="line-clamp-3 text-sm leading-relaxed text-slate-600">
+                    {post.content}
+                  </CardDescription>
 
-                    {post.imageUrl && (
-                      <div className="overflow-hidden rounded-lg border border-border bg-slate-100">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src={post.imageUrl}
-                          alt={post.title}
-                          className="max-h-64 w-full object-cover"
-                        />
-                      </div>
-                    )}
-                  </CardContent>
-
-                  <CardFooter className="border-t border-slate-100 pt-3 text-xs font-medium text-slate-500">
-                    <div className="flex items-center gap-1.5">
-                      <MessageSquare className="h-3.5 w-3.5 text-emerald-600" />
-                      <span>
-                        {(post._count?.comments ?? 0) === 1
-                          ? t('com.commentOne', { count: 1 })
-                          : t('com.commentMany', { count: post._count?.comments ?? 0 })}
-                      </span>
+                  {post.imageUrl && (
+                    <div className="overflow-hidden rounded-lg border border-border bg-slate-100">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={post.imageUrl}
+                        alt={post.title}
+                        className="max-h-64 w-full object-cover"
+                      />
                     </div>
-                  </CardFooter>
-                </Card>
-              </Link>
+                  )}
+                </CardContent>
+
+                <CardFooter className="justify-between border-t border-slate-100 pt-3 text-xs font-medium text-slate-500">
+                  <div className="flex items-center gap-1.5">
+                    <MessageSquare className="h-3.5 w-3.5 text-emerald-600" />
+                    <span>
+                      {(post._count?.comments ?? 0) === 1
+                        ? t('com.commentOne', { count: 1 })
+                        : t('com.commentMany', {
+                            count: post._count?.comments ?? 0,
+                          })}
+                    </span>
+                  </div>
+                  {canDelete && (
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => void handleDeletePost(post)}
+                      disabled={deletingPostId === post.id}
+                      className="relative z-10 h-7 text-slate-500 hover:bg-red-50 hover:text-red-600"
+                    >
+                      {deletingPostId === post.id ? (
+                        <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" />
+                      ) : (
+                        <Trash2 className="mr-1.5 h-3.5 w-3.5" />
+                      )}
+                      {t('thread.deletePost')}
+                    </Button>
+                  )}
+                </CardFooter>
+              </Card>
             );
           })}
         </div>
@@ -390,9 +432,7 @@ export default function CommunityFeedPage() {
         <DialogContent className="sm:max-w-lg">
           <DialogHeader>
             <DialogTitle>{t('com.dialogTitle')}</DialogTitle>
-            <DialogDescription>
-              {t('com.dialogText')}
-            </DialogDescription>
+            <DialogDescription>{t('com.dialogText')}</DialogDescription>
           </DialogHeader>
           <form onSubmit={handleCreatePost} className="space-y-4">
             <div className="space-y-2">

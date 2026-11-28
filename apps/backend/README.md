@@ -23,4 +23,4 @@ npm test && npm run lint
 | `storage` | `POST /storage/upload-url` | Presigned R2 PUT with signed type and size (max 10 MB); `chat` folder goes to the private bucket |
 | `users` | (internal) | User lookups for auth |
 
-Roles: `USER`, `EXPERT`, `ADMIN`. Security setup is in `src/main.ts` (helmet, CORS, validation) and `src/common/security.ts` (secrets, upload key patterns, internal API key).
+Roles: `USER` (default) and `ADMIN`. Admins can additionally delete any Community post or comment; everything else is owner-only for both roles. Create or promote an admin with `ADMIN_EMAIL=... ADMIN_PASSWORD=... npm run seed:admin`. Security setup is in `src/main.ts` (helmet, CORS, validation) and `src/common/security.ts` (secrets, upload key patterns, internal API key).

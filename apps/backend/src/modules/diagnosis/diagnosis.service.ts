@@ -1,5 +1,4 @@
 import { Injectable, Logger, NotFoundException } from '@nestjs/common';
-import { Role } from '@prisma/client';
 import { InjectQueue } from '@nestjs/bullmq';
 import { Queue } from 'bullmq';
 import { UPLOAD_KEY_PATTERN } from '../../common/security';
@@ -105,7 +104,7 @@ export class DiagnosisService {
   /**
    * Retrieves diagnosis details by ID.
    */
-  async getDiagnosisById(id: string, requester: { id: string; role: Role }) {
+  async getDiagnosisById(id: string, requester: { id: string }) {
     const diagnosis = await this.prisma.diagnosis.findUnique({
       where: { id },
       include: {
@@ -118,11 +117,8 @@ export class DiagnosisService {
       },
     });
 
-    // Someone else's scan answers 404, so IDs from the public outbreak map reveal nothing
-    if (
-      !diagnosis ||
-      (diagnosis.userId !== requester.id && requester.role !== Role.ADMIN)
-    ) {
+    // Owner-only for every role (ADMIN only moderates Community); other users' scans answer 404
+    if (!diagnosis || diagnosis.userId !== requester.id) {
       throw new NotFoundException(
         `Diagnosis record with ID "${id}" was not found.`,
       );

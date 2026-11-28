@@ -18,6 +18,8 @@ describe('CommunityService', () => {
     },
     comment: {
       create: jest.fn(),
+      findUnique: jest.fn(),
+      delete: jest.fn(),
     },
   };
 
@@ -154,6 +156,89 @@ describe('CommunityService', () => {
 
       const result = await service.deletePost('post-1', 'admin-id', Role.ADMIN);
       expect(result.success).toBe(true);
+    });
+
+    it('should not delete anything when a USER targets someone else', async () => {
+      mockPrismaService.post.findUnique.mockResolvedValue({
+        id: 'post-1',
+        authorId: 'original-author',
+      });
+
+      await expect(
+        service.deletePost('post-1', 'intruder-id', Role.USER),
+      ).rejects.toThrow(ForbiddenException);
+      expect(mockPrismaService.post.delete).not.toHaveBeenCalled();
+    });
+
+    it('should return 404 for a missing post, even for ADMIN', async () => {
+      mockPrismaService.post.findUnique.mockResolvedValue(null);
+
+      await expect(
+        service.deletePost('missing', 'admin-id', Role.ADMIN),
+      ).rejects.toThrow(NotFoundException);
+    });
+  });
+
+  describe('deleteComment', () => {
+    const comment = { id: 'comment-1', authorId: 'author-1' };
+
+    it('should allow a USER to delete their own comment', async () => {
+      mockPrismaService.comment.findUnique.mockResolvedValue(comment);
+      mockPrismaService.comment.delete.mockResolvedValue({});
+
+      const result = await service.deleteComment(
+        'comment-1',
+        'author-1',
+        Role.USER,
+      );
+      expect(result.success).toBe(true);
+      expect(mockPrismaService.comment.delete).toHaveBeenCalledWith({
+        where: { id: 'comment-1' },
+      });
+    });
+
+    it("should forbid a USER from deleting someone else's comment", async () => {
+      mockPrismaService.comment.findUnique.mockResolvedValue(comment);
+
+      await expect(
+        service.deleteComment('comment-1', 'other-user', Role.USER),
+      ).rejects.toThrow(ForbiddenException);
+      expect(mockPrismaService.comment.delete).not.toHaveBeenCalled();
+    });
+
+    it("should allow an ADMIN to delete anyone's comment", async () => {
+      mockPrismaService.comment.findUnique.mockResolvedValue(comment);
+      mockPrismaService.comment.delete.mockResolvedValue({});
+
+      const result = await service.deleteComment(
+        'comment-1',
+        'admin-id',
+        Role.ADMIN,
+      );
+      expect(result.success).toBe(true);
+    });
+
+    it('should allow an ADMIN to delete their own comment', async () => {
+      mockPrismaService.comment.findUnique.mockResolvedValue({
+        id: 'comment-2',
+        authorId: 'admin-id',
+      });
+      mockPrismaService.comment.delete.mockResolvedValue({});
+
+      const result = await service.deleteComment(
+        'comment-2',
+        'admin-id',
+        Role.ADMIN,
+      );
+      expect(result.success).toBe(true);
+    });
+
+    it('should return 404 for a missing comment', async () => {
+      mockPrismaService.comment.findUnique.mockResolvedValue(null);
+
+      await expect(
+        service.deleteComment('missing', 'author-1', Role.USER),
+      ).rejects.toThrow(NotFoundException);
     });
   });
 });
